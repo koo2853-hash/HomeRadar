@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "lookback_months": 12,
+    "median_window_months": 3,
+    "recent_highlight_days": 14,
+    "bargain_threshold_pct": -5.0,
+    "area_tolerance_sqm": 3.0
+  },
+  "base_property": {
+    "id": "base_sindorim_daelim1",
+    "tier": "기준 (내 집)",
+    "name": "신도림 대림1차",
+    "lawd_cd": "11530",
+    "umd_nm": "신도림동",
+    "apt_name": "신도림대림1차",
+    "match_keywords": [
+      "신도림대림1차",
+      "대림1차",
+      "신도림1차e편한세상"
+    ],
+    "area": 84,
+    "study_note": "1999년식 · 1·2호선 신도림/구로 · 신미림초 초품아 (기준 자산)"
+  },
+  "watch_list": [
+    {
+      "id": "watch_yeongdeungpo_artxi",
+      "tier": "1단계 (연식 업)",
+      "name": "영등포 아트자이",
+      "lawd_cd": "11560",
+      "umd_nm": "도림동",
+      "apt_name": "영등포아트자이",
+      "match_keywords": [
+        "영등포아트자이",
+        "아트자이"
+      ],
+      "area": 84,
+      "study_note": "2014년식 준신축 · 같은 신도림역 생활권에서 연식 15년 점프 비용 추적"
+    },
+    {
+      "id": "watch_sindorim_e4",
+      "tier": "2단계-A (지역 대장)",
+      "name": "신도림 e편한세상4차",
+      "lawd_cd": "11530",
+      "umd_nm": "신도림동",
+      "apt_name": "신도림4차e편한세상",
+      "match_keywords": [
+        "신도림4차e편한세상",
+        "신도림e편한세상4차",
+        "대림4차",
+        "e편한세상4차"
+      ],
+      "area": 84,
+      "study_note": "신도림 내 대장 단지 · 같은 동네 대장주와의 가격 탄력성/키맞추기 관찰"
+    },
+    {
+      "id": "watch_singil_estium",
+      "tier": "2단계-B (신축 대단지)",
+      "name": "신길 래미안 에스티움",
+      "lawd_cd": "11560",
+      "umd_nm": "신길동",
+      "apt_name": "래미안에스티움",
+      "match_keywords": [
+        "래미안에스티움",
+        "신길래미안에스티움",
+        "에스티움"
+      ],
+      "area": 84,
+      "study_note": "7호선 신풍역 초역세권 · 여의도/강남 접근 뉴타운 준신축 84㎡ 기준선"
+    },
+    {
+      "id": "watch_mapo_raemian_prugio",
+      "tier": "3단계-A (입지 점프)",
+      "name": "마포 래미안푸르지오",
+      "lawd_cd": "11440",
+      "umd_nm": "아현동",
+      "apt_name": "마포래미안푸르지오",
+      "match_keywords": [
+        "마포래미안푸르지오",
+        "래미안푸르지오"
+      ],
+      "area": 59,
+      "study_note": "2·5호선 대단지 · 84㎡→59㎡ 평형 축소로 핵심 상급지 진입 전략 학습"
+    },
+    {
+      "id": "watch_mokdong_hillstate",
+      "tier": "3단계-B (학군지 84)",
+      "name": "목동 힐스테이트",
+      "lawd_cd": "11470",
+      "umd_nm": "신정동",
+      "apt_name": "목동힐스테이트",
+      "match_keywords": [
+        "목동힐스테이트"
+      ],
+      "area": 84,
+      "study_note": "준신축 · 목동 학군지 + 84㎡ 유지 시 필요한 최대 갈아타기 갭 체감"
+    }
+  ],
+  "financial_profile": {
+    "enabled": false,
+    "note": "자금 조건 정리 완료 후 enabled를 true로 바꾸고 아래 금액(만원)을 입력하면 가용 예산과 진입 가능 여부가 자동 계산됩니다.",
+    "available_cash_krw_10k": null,
+    "existing_mortgage_krw_10k": null,
+    "annual_income_krw_10k": null,
+    "expected_mortgage_rate_pct": 4.2,
+    "loan_term_years": 30,
+    "ltv_limit_pct": 70.0,
+    "dsr_limit_pct": 40.0,
+    "transaction_cost_pct": 3.5
+  }
+}

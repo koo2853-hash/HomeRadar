@@ -1,0 +1,425 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-07T15:23:39",
+    "as_of_date": "2026-12-07",
+    "iso_week": "2026-W50",
+    "data_source": "fallback_seed",
+    "status": "fallback",
+    "diagnostics": [
+      "Mock 시드 데이터 모드 (API 키 미설정 또는 Mock 요청)"
+    ]
+  },
+  "base_property": {
+    "id": "base_sindorim_daelim1",
+    "role": "base",
+    "tier": "기준 (내 집)",
+    "name": "신도림 대림1차",
+    "target_area_sqm": 84,
+    "study_note": "1999년식 · 1·2호선 신도림/구로 · 신미림초 초품아 (기준 자산)",
+    "latest_trade": {
+      "deal_date": "2026-12-05",
+      "price_krw_10k": 142500,
+      "area_sqm": 84.88,
+      "floor": 15,
+      "apt_name": "신도림대림1차",
+      "umd_nm": "신도림동",
+      "lawd_cd": "11530"
+    },
+    "trade_change_pct": 2.52,
+    "median_3m_price_10k": 139000.0,
+    "drawdown_from_peak_pct": 0.0,
+    "price_per_pyeong_exclu_10k": 5414,
+    "jeonse_ratio_pct": 53.8,
+    "monthly_trend": [
+      {
+        "month": "2026-07",
+        "median_price_10k": 138000.0
+      },
+      {
+        "month": "2026-08",
+        "median_price_10k": 136500.0
+      },
+      {
+        "month": "2026-09",
+        "median_price_10k": 138500.0
+      },
+      {
+        "month": "2026-10",
+        "median_price_10k": 138000.0
+      },
+      {
+        "month": "2026-11",
+        "median_price_10k": 141000.0
+      },
+      {
+        "month": "2026-12",
+        "median_price_10k": 140750.0
+      }
+    ]
+  },
+  "watch_list": [
+    {
+      "id": "watch_yeongdeungpo_artxi",
+      "role": "watch",
+      "tier": "1단계 (연식 업)",
+      "name": "영등포 아트자이",
+      "target_area_sqm": 84,
+      "study_note": "2014년식 준신축 · 같은 신도림역 생활권에서 연식 15년 점프 비용 추적",
+      "latest_trade": {
+        "deal_date": "2026-12-06",
+        "price_krw_10k": 164000,
+        "area_sqm": 84.96,
+        "floor": 9,
+        "apt_name": "영등포아트자이",
+        "umd_nm": "도림동",
+        "lawd_cd": "11560"
+      },
+      "trade_change_pct": -0.61,
+      "median_3m_price_10k": 162500.0,
+      "drawdown_from_peak_pct": -0.61,
+      "price_per_pyeong_exclu_10k": 6323,
+      "jeonse_ratio_pct": 52.0,
+      "monthly_trend": [
+        {
+          "month": "2026-07",
+          "median_price_10k": 161000.0
+        },
+        {
+          "month": "2026-08",
+          "median_price_10k": 160500.0
+        },
+        {
+          "month": "2026-09",
+          "median_price_10k": 161500.0
+        },
+        {
+          "month": "2026-10",
+          "median_price_10k": 162000.0
+        },
+        {
+          "month": "2026-11",
+          "median_price_10k": 162500.0
+        },
+        {
+          "month": "2026-12",
+          "median_price_10k": 163250.0
+        }
+      ]
+    },
+    {
+      "id": "watch_sindorim_e4",
+      "role": "watch",
+      "tier": "2단계-A (지역 대장)",
+      "name": "신도림 e편한세상4차",
+      "target_area_sqm": 84,
+      "study_note": "신도림 내 대장 단지 · 같은 동네 대장주와의 가격 탄력성/키맞추기 관찰",
+      "latest_trade": {
+        "deal_date": "2026-12-04",
+        "price_krw_10k": 186500,
+        "area_sqm": 84.91,
+        "floor": 10,
+        "apt_name": "신도림4차e편한세상",
+        "umd_nm": "신도림동",
+        "lawd_cd": "11530"
+      },
+      "trade_change_pct": -1.58,
+      "median_3m_price_10k": 186000.0,
+      "drawdown_from_peak_pct": -1.58,
+      "price_per_pyeong_exclu_10k": 7242,
+      "jeonse_ratio_pct": 50.4,
+      "monthly_trend": [
+        {
+          "month": "2026-07",
+          "median_price_10k": 185000.0
+        },
+        {
+          "month": "2026-08",
+          "median_price_10k": 185000.0
+        },
+        {
+          "month": "2026-09",
+          "median_price_10k": 186000.0
+        },
+        {
+          "month": "2026-10",
+          "median_price_10k": 186000.0
+        },
+        {
+          "month": "2026-11",
+          "median_price_10k": 186500.0
+        },
+        {
+          "month": "2026-12",
+          "median_price_10k": 189000.0
+        }
+      ]
+    },
+    {
+      "id": "watch_singil_estium",
+      "role": "watch",
+      "tier": "2단계-B (신축 대단지)",
+      "name": "신길 래미안 에스티움",
+      "target_area_sqm": 84,
+      "study_note": "7호선 신풍역 초역세권 · 여의도/강남 접근 뉴타운 준신축 84㎡ 기준선",
+      "latest_trade": {
+        "deal_date": "2026-12-06",
+        "price_krw_10k": 192000,
+        "area_sqm": 84.94,
+        "floor": 19,
+        "apt_name": "래미안에스티움",
+        "umd_nm": "신길동",
+        "lawd_cd": "11560"
+      },
+      "trade_change_pct": -0.52,
+      "median_3m_price_10k": 191000.0,
+      "drawdown_from_peak_pct": -1.03,
+      "price_per_pyeong_exclu_10k": 7434,
+      "jeonse_ratio_pct": 51.0,
+      "monthly_trend": [
+        {
+          "month": "2026-07",
+          "median_price_10k": 189500.0
+        },
+        {
+          "month": "2026-08",
+          "median_price_10k": 190500.0
+        },
+        {
+          "month": "2026-09",
+          "median_price_10k": 191500.0
+        },
+        {
+          "month": "2026-10",
+          "median_price_10k": 189000.0
+        },
+        {
+          "month": "2026-11",
+          "median_price_10k": 190000.0
+        },
+        {
+          "month": "2026-12",
+          "median_price_10k": 192500.0
+        }
+      ]
+    },
+    {
+      "id": "watch_mapo_raemian_prugio",
+      "role": "watch",
+      "tier": "3단계-A (입지 점프)",
+      "name": "마포 래미안푸르지오",
+      "target_area_sqm": 59,
+      "study_note": "2·5호선 대단지 · 84㎡→59㎡ 평형 축소로 핵심 상급지 진입 전략 학습",
+      "latest_trade": {
+        "deal_date": "2026-12-04",
+        "price_krw_10k": 198500,
+        "area_sqm": 59.92,
+        "floor": 19,
+        "apt_name": "마포래미안푸르지오",
+        "umd_nm": "아현동",
+        "lawd_cd": "11440"
+      },
+      "trade_change_pct": -0.5,
+      "median_3m_price_10k": 198250.0,
+      "drawdown_from_peak_pct": -1.73,
+      "price_per_pyeong_exclu_10k": 10937,
+      "jeonse_ratio_pct": 40.7,
+      "monthly_trend": [
+        {
+          "month": "2026-07",
+          "median_price_10k": 197000.0
+        },
+        {
+          "month": "2026-08",
+          "median_price_10k": 197000.0
+        },
+        {
+          "month": "2026-09",
+          "median_price_10k": 198000.0
+        },
+        {
+          "month": "2026-10",
+          "median_price_10k": 197500.0
+        },
+        {
+          "month": "2026-11",
+          "median_price_10k": 197000.0
+        },
+        {
+          "month": "2026-12",
+          "median_price_10k": 199000.0
+        }
+      ]
+    },
+    {
+      "id": "watch_mokdong_hillstate",
+      "role": "watch",
+      "tier": "3단계-B (학군지 84)",
+      "name": "목동 힐스테이트",
+      "target_area_sqm": 84,
+      "study_note": "준신축 · 목동 학군지 + 84㎡ 유지 시 필요한 최대 갈아타기 갭 체감",
+      "latest_trade": {
+        "deal_date": "2026-12-06",
+        "price_krw_10k": 213500,
+        "area_sqm": 84.97,
+        "floor": 16,
+        "apt_name": "목동힐스테이트",
+        "umd_nm": "신정동",
+        "lawd_cd": "11470"
+      },
+      "trade_change_pct": 0.47,
+      "median_3m_price_10k": 212500.0,
+      "drawdown_from_peak_pct": -0.93,
+      "price_per_pyeong_exclu_10k": 8267,
+      "jeonse_ratio_pct": 45.2,
+      "monthly_trend": [
+        {
+          "month": "2026-07",
+          "median_price_10k": 209500.0
+        },
+        {
+          "month": "2026-08",
+          "median_price_10k": 210000.0
+        },
+        {
+          "month": "2026-09",
+          "median_price_10k": 212000.0
+        },
+        {
+          "month": "2026-10",
+          "median_price_10k": 212000.0
+        },
+        {
+          "month": "2026-11",
+          "median_price_10k": 214000.0
+        },
+        {
+          "month": "2026-12",
+          "median_price_10k": 213500.0
+        }
+      ]
+    }
+  ],
+  "notable_trades": [
+    {
+      "property_id": "base_sindorim_daelim1",
+      "property_name": "신도림 대림1차",
+      "tier": "기준 (내 집)",
+      "deal_date": "2026-12-05",
+      "price_krw_10k": 142500,
+      "floor": 15,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 2.5
+    },
+    {
+      "property_id": "watch_yeongdeungpo_artxi",
+      "property_name": "영등포 아트자이",
+      "tier": "1단계 (연식 업)",
+      "deal_date": "2026-12-05",
+      "price_krw_10k": 165000,
+      "floor": 3,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 1.5
+    },
+    {
+      "property_id": "watch_yeongdeungpo_artxi",
+      "property_name": "영등포 아트자이",
+      "tier": "1단계 (연식 업)",
+      "deal_date": "2026-12-04",
+      "price_krw_10k": 152500,
+      "floor": 5,
+      "tags": [
+        "급매"
+      ],
+      "vs_median_pct": -6.2
+    },
+    {
+      "property_id": "watch_sindorim_e4",
+      "property_name": "신도림 e편한세상4차",
+      "tier": "2단계-A (지역 대장)",
+      "deal_date": "2026-12-03",
+      "price_krw_10k": 189500,
+      "floor": 5,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 1.9
+    },
+    {
+      "property_id": "watch_sindorim_e4",
+      "property_name": "신도림 e편한세상4차",
+      "tier": "2단계-A (지역 대장)",
+      "deal_date": "2026-12-02",
+      "price_krw_10k": 188500,
+      "floor": 5,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 1.3
+    },
+    {
+      "property_id": "watch_singil_estium",
+      "property_name": "신길 래미안 에스티움",
+      "tier": "2단계-B (신축 대단지)",
+      "deal_date": "2026-12-02",
+      "price_krw_10k": 192000,
+      "floor": 11,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 0.5
+    },
+    {
+      "property_id": "watch_singil_estium",
+      "property_name": "신길 래미안 에스티움",
+      "tier": "2단계-B (신축 대단지)",
+      "deal_date": "2026-12-02",
+      "price_krw_10k": 194000,
+      "floor": 16,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 1.6
+    },
+    {
+      "property_id": "watch_mapo_raemian_prugio",
+      "property_name": "마포 래미안푸르지오",
+      "tier": "3단계-A (입지 점프)",
+      "deal_date": "2026-12-01",
+      "price_krw_10k": 202000,
+      "floor": 28,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 1.9
+    },
+    {
+      "property_id": "watch_mokdong_hillstate",
+      "property_name": "목동 힐스테이트",
+      "tier": "3단계-B (학군지 84)",
+      "deal_date": "2026-11-30",
+      "price_krw_10k": 215500,
+      "floor": 13,
+      "tags": [
+        "신고가"
+      ],
+      "vs_median_pct": 1.4
+    }
+  ],
+  "financial_summary": {
+    "enabled": false,
+    "base_property_median_10k": 139000.0,
+    "existing_mortgage_10k": 30000.0,
+    "available_cash_10k": 15000.0,
+    "annual_income_10k": 10000.0,
+    "expected_mortgage_rate_pct": 4.2,
+    "loan_term_years": 30,
+    "ltv_limit_pct": 70.0,
+    "dsr_limit_pct": 40.0,
+    "transaction_cost_pct": 3.5,
+    "dsr_max_loan_10k": 68163.9
+  }
+}

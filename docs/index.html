@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HomeRadar" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <title>HomeRadar · 내 집 갈아타기</title>
+  <style>
+    :root {
+      --outer-bg: #e9eef5;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.11);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.13);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.13);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --c1: #2563eb;
+      --c2: #10b981;
+      --c3: #f59e0b;
+      --c4: #8b5cf6;
+      --c5: #ec4899;
+      --c6: #06b6d4;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --frame-shadow: 0 16px 48px rgba(15, 23, 42, 0.12);
+    }
+    html.dark {
+      --outer-bg: #050814;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --c1: #60a5fa;
+      --c2: #34d399;
+      --c3: #fbbf24;
+      --c4: #a78bfa;
+      --c5: #f472b6;
+      --c6: #22d3ee;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --frame-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--outer-bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--frame-shadow);
+      transition: max-width 0.2s ease;
+    }
+    @media (max-width: 480px) {
+      body { background: var(--bg); }
+      .app-shell { max-width: 100%; box-shadow: none; }
+      #wideBtn { display: none; }
+    }
+
+    body.wide-mode { background: var(--bg); }
+    body.wide-mode .app-shell { max-width: 1120px; box-shadow: none; }
+    body.wide-mode .bottom-nav { display: none; }
+    body.wide-mode main { padding-bottom: 48px; }
+    body.wide-mode .tab-panel { display: block !important; margin-bottom: 18px; }
+    body.wide-mode .wide-two-col {
+      display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start;
+    }
+    body.wide-mode .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .top-bar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff; font-weight: 800; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-text { min-width: 0; }
+    .brand-text h1 {
+      margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-text p {
+      margin: 1px 0 0; font-size: 11px; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .pill {
+      display: inline-flex; align-items: center;
+      padding: 4px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    }
+    .pill.mock { color: var(--warning); background: var(--warning-soft); }
+    .pill.live { color: var(--success); background: var(--success-soft); }
+    .icon-btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: 9px; padding: 6px 8px; font-size: 11px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-btn.accent {
+      background: var(--primary-soft); color: var(--primary); border-color: transparent;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+
+    main {
+      flex: 1;
+      padding: 12px 12px calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .warn-strip {
+      background: var(--warning-soft); color: var(--text);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: 12px; padding: 9px 12px; font-size: 11.5px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px; margin-bottom: 12px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .kpi-value {
+      font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .sec-head h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .sec-head span { font-size: 11px; color: var(--muted); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .quick-budget {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .quick-budget-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; margin-bottom: 6px;
+    }
+    .quick-budget-top strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 6px; border-radius: 999px;
+      background: var(--surface-2); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); border: 2.5px solid var(--surface);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); border: 2.5px solid var(--surface);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+
+    .ladder-list { display: grid; gap: 10px; }
+    .ladder-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; box-shadow: var(--shadow);
+    }
+    .ladder-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; margin-bottom: 6px;
+    }
+    .tier-chip {
+      display: inline-block; padding: 2px 7px; border-radius: 6px;
+      font-size: 10.5px; font-weight: 700; background: var(--surface-2); color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .apt-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .apt-sub { font-size: 11.5px; color: var(--muted); }
+    .status-badge {
+      padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .status-badge.ok { background: var(--success-soft); color: var(--success); }
+    .status-badge.close { background: var(--warning-soft); color: var(--warning); }
+    .status-badge.need { background: var(--surface-2); color: var(--muted); }
+
+    .bar-track {
+      position: relative; height: 12px; border-radius: 6px;
+      background: var(--surface-2); overflow: hidden; margin: 9px 0;
+    }
+    .bar-seg { position: absolute; top: 0; bottom: 0; }
+    .bar-marker {
+      position: absolute; top: -2px; bottom: -2px; width: 2.5px;
+      background: var(--text); z-index: 3;
+    }
+    .ladder-nums {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--surface-2); border-radius: 10px; padding: 8px 9px;
+      font-size: 11px; margin-top: 8px;
+    }
+    .ladder-nums div span { display: block; color: var(--muted); font-size: 10.5px; }
+    .ladder-nums div strong { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .study-note { font-size: 11px; color: var(--muted); margin-top: 7px; }
+
+    .slider-block { margin-bottom: 14px; }
+    .slider-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; margin-bottom: 7px;
+    }
+    .slider-row label { color: var(--muted); font-weight: 600; }
+    .slider-row strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .budget-summary {
+      background: var(--surface-2); border-radius: 12px; padding: 12px;
+      display: grid; gap: 7px; font-size: 12px;
+    }
+    .b-row { display: flex; justify-content: space-between; align-items: center; }
+    .b-row.accent {
+      padding-top: 8px; border-top: 1px solid var(--border);
+      font-size: 14px; font-weight: 800; color: var(--primary);
+    }
+    .rate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+    .rate-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 10.5px;
+    }
+    .rate-box b { display: block; font-size: 13px; margin: 2px 0; font-variant-numeric: tabular-nums; }
+    .btn-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+    .primary-btn {
+      padding: 11px; border: 0; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .ghost-btn {
+      padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .privacy-note {
+      margin-top: 8px; font-size: 11px; color: var(--muted); text-align: center;
+    }
+
+    .seg-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--surface-2); border-radius: 11px; padding: 3px;
+      border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .seg-toggle button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 6px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .seg-toggle button.active {
+      background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+    }
+    .legend-scroll {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+      margin-bottom: 8px; scrollbar-width: none;
+    }
+    .legend-scroll::-webkit-scrollbar { display: none; }
+    .legend-chip {
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 600;
+      cursor: pointer;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .chart-readout {
+      margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+      background: var(--surface-2); font-size: 12px; color: var(--muted);
+      min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    .sort-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .sort-bar::-webkit-scrollbar { display: none; }
+    .sort-chip {
+      flex-shrink: 0; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .sort-chip.active { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .prop-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 13px; margin-bottom: 9px; cursor: pointer;
+    }
+    .prop-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .prop-metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border);
+      font-size: 11px;
+    }
+    .prop-metrics div span { display: block; color: var(--muted); font-size: 10px; }
+    .prop-metrics div strong { font-size: 12px; font-variant-numeric: tabular-nums; }
+    .trade-drawer {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: grid; gap: 6px;
+    }
+    .trade-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface-2); border-radius: 8px; padding: 7px 10px;
+      font-size: 11.5px; font-variant-numeric: tabular-nums;
+    }
+
+    .feed-list { display: grid; gap: 8px; }
+    .feed-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; font-size: 12px;
+    }
+    .tag {
+      display: inline-block; padding: 2px 7px; border-radius: 6px;
+      font-size: 10.5px; font-weight: 700; margin-right: 5px;
+    }
+    .tag.bargain { background: var(--success-soft); color: var(--success); }
+    .tag.high { background: var(--danger-soft); color: var(--danger); }
+    .tag.strong { background: var(--primary-soft); color: var(--primary); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 4px; border-radius: 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10.5px; font-weight: 700;
+    }
+    .nav-btn .nav-ico { font-size: 16px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* Install Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 430px; background: var(--surface);
+      border-radius: 20px 20px 0 0; padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+    }
+    .modal-sheet h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+    .modal-sheet ol { margin: 10px 0 14px; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+    .modal-sheet strong { color: var(--text); }
+
+    .toast {
+      position: fixed; bottom: 82px; left: 50%; transform: translate(-50%, 8px);
+      background: var(--text); color: var(--bg);
+      padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      opacity: 0; transition: all 0.2s; pointer-events: none; z-index: 60; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo">HR</div>
+        <div class="brand-text">
+          <h1>HomeRadar</h1>
+          <p id="subtitle">로딩 중...</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="sourcePill" class="pill mock">Mock</span>
+        <button id="refreshBtn" class="icon-btn" title="최신 화면 새로고침">↻</button>
+        <button id="installBtn" class="icon-btn accent" title="홈 화면에 앱 설치">설치</button>
+        <button id="wideBtn" class="icon-btn" title="PC 넓게 보기">PC</button>
+        <button id="themeBtn" class="icon-btn" title="다크 모드">다크</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="warnStrip" class="warn-strip" style="display:none;"></div>
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <div class="wide-two-col">
+        <section id="panel-budget" class="tab-panel">
+          <div class="card">
+            <div class="sec-head">
+              <h2>내 자금 · 대출 시뮬레이터</h2>
+              <span id="budgetHint">🔒 내 기기 자동저장</span>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-row">
+                <label for="slMortgage">기존 주담대 잔액 (매도 상환)</label>
+                <strong id="valMortgage">3.00억</strong>
+              </div>
+              <input id="slMortgage" type="range" min="0" max="10" step="0.5" value="3.0" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-row">
+                <label for="slCash">추가 보유 현금 (예적금·주식)</label>
+                <strong id="valCash">1.50억</strong>
+              </div>
+              <input id="slCash" type="range" min="0" max="8" step="0.25" value="1.5" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-row">
+                <label for="slIncome">부부합산 연소득 (DSR 40%)</label>
+                <strong id="valIncome">1.00억</strong>
+              </div>
+              <input id="slIncome" type="range" min="0.4" max="3.0" step="0.1" value="1.0" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-row">
+                <label for="slRate">예상 주담대 금리 (30년)</label>
+                <strong id="valRate">4.2%</strong>
+              </div>
+              <input id="slRate" type="range" min="3.0" max="6.0" step="0.1" value="4.2" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-row">
+                <label for="slLtv">적용 LTV 한도</label>
+                <strong id="valLtv">70%</strong>
+              </div>
+              <input id="slLtv" type="range" min="40" max="70" step="5" value="70" />
+            </div>
+
+            <div class="budget-summary" id="budgetSummary"></div>
+            <div class="rate-grid" id="rateGrid"></div>
+
+            <div class="btn-row">
+              <button id="copyJsonBtn" class="primary-btn">자금 조건 JSON 복사</button>
+              <button id="resetBudgetBtn" class="ghost-btn">초기화</button>
+            </div>
+            <div class="privacy-note">입력하신 금액은 서버로 전송되지 않고 이 기기 브라우저에만 저장됩니다.</div>
+          </div>
+        </section>
+
+        <section id="panel-ladder" class="tab-panel active">
+          <div class="quick-budget">
+            <div class="quick-budget-top">
+              <span style="color:var(--muted); font-weight:600;">추가 보유 현금 빠르게 조절</span>
+              <strong id="quickCashLabel">1.50억 · 최대 18.64억</strong>
+            </div>
+            <input id="quickCashSlider" type="range" min="0" max="8" step="0.25" value="1.5" />
+          </div>
+
+          <div class="sec-head" style="padding: 0 2px;">
+            <h2>갈아타기 3단계 사다리</h2>
+            <span id="ladderSub">내 집 13.98억 기준</span>
+          </div>
+          <div class="ladder-list" id="ladderList"></div>
+        </section>
+      </div>
+
+      <section id="panel-trend" class="tab-panel">
+        <div class="card">
+          <div class="sec-head">
+            <h2 id="chartTitle">최근 6개월 실거래가 추이</h2>
+            <span id="chartUnit">단위: 억원</span>
+          </div>
+          <div class="seg-toggle">
+            <button id="modePrice" class="active">매매가 추이 (억)</button>
+            <button id="modeGap">내 집 대비 갭 (+억)</button>
+          </div>
+          <div class="legend-scroll" id="chartLegend"></div>
+          <svg id="trendSvg" viewBox="0 0 360 225" style="width:100%; height:auto; display:block;"></svg>
+          <div class="chart-readout" id="chartReadout">
+            <span>그래프 점을 탭하면 월별 가격과 갭이 표시됩니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-list" class="tab-panel">
+        <div class="sec-head" style="padding: 0 2px;">
+          <h2>단지별 핵심 지표 (탭하여 실거래 보기)</h2>
+          <span id="propCount">6곳</span>
+        </div>
+        <div class="sort-bar" id="sortBar">
+          <button class="sort-chip active" data-sort="order">사다리순</button>
+          <button class="sort-chip" data-sort="median">중간값순</button>
+          <button class="sort-chip" data-sort="pyeong">평당가순</button>
+          <button class="sort-chip" data-sort="jeonse">전세가율순</button>
+        </div>
+        <div id="propCards"></div>
+
+        <div class="sec-head" style="padding: 6px 2px 0;">
+          <h2>최근 2주 특이 거래 (급매 · 신고가)</h2>
+          <span id="notableCount">0건</span>
+        </div>
+        <div class="feed-list" id="notableFeed"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button class="nav-btn active" data-tab="ladder">
+        <span class="nav-ico">🪜</span>
+        <span>사다리</span>
+      </button>
+      <button class="nav-btn" data-tab="budget">
+        <span class="nav-ico">💰</span>
+        <span>자금 시뮬</span>
+      </button>
+      <button class="nav-btn" data-tab="trend">
+        <span class="nav-ico">📈</span>
+        <span>추이 차트</span>
+      </button>
+      <button class="nav-btn" data-tab="list">
+        <span class="nav-ico">🏢</span>
+        <span>단지 · 특이</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PWA Install Guide Sheet -->
+  <div id="installModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <h3>📱 스마트폰 홈 화면에 앱으로 추가</h3>
+      <div style="font-size:12.5px; color:var(--muted);">
+        앱스토어 설치 없이 바탕화면에 <strong>HomeRadar</strong> 아이콘이 생겨 전체 화면 앱처럼 실행됩니다.
+      </div>
+      <ol>
+        <li><strong>아이폰 (Safari)</strong>: 하단 중앙 <strong>공유 버튼(□↑)</strong> → 아래로 내려 <strong>[홈 화면에 추가]</strong> → <strong>[추가]</strong></li>
+        <li><strong>안드로이드 (Chrome)</strong>: 우측 상단 <strong>메뉴(⋮)</strong> → <strong>[앱 설치]</strong> 또는 <strong>[홈 화면에 추가]</strong></li>
+      </ol>
+      <button id="closeInstallModal" class="primary-btn" style="width:100%;">확인</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">저장되었습니다</div>
+
+  <script>
+    const PAYLOAD = {"summary": {"metadata": {"generated_at": "2026-12-07T15:23:39", "as_of_date": "2026-12-07", "iso_week": "2026-W50", "data_source": "fallback_seed", "status": "fallback", "diagnostics": ["Mock 시드 데이터 모드 (API 키 미설정 또는 Mock 요청)"]}, "base_property": {"id": "base_sindorim_daelim1", "role": "base", "tier": "기준 (내 집)", "name": "신도림 대림1차", "target_area_sqm": 84, "study_note": "1999년식 · 1·2호선 신도림/구로 · 신미림초 초품아 (기준 자산)", "latest_trade": {"deal_date": "2026-12-05", "price_krw_10k": 142500, "area_sqm": 84.88, "floor": 15, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, "trade_change_pct": 2.52, "median_3m_price_10k": 139000.0, "drawdown_from_peak_pct": 0.0, "price_per_pyeong_exclu_10k": 5414, "jeonse_ratio_pct": 53.8, "monthly_trend": [{"month": "2026-07", "median_price_10k": 138000.0}, {"month": "2026-08", "median_price_10k": 136500.0}, {"month": "2026-09", "median_price_10k": 138500.0}, {"month": "2026-10", "median_price_10k": 138000.0}, {"month": "2026-11", "median_price_10k": 141000.0}, {"month": "2026-12", "median_price_10k": 140750.0}]}, "watch_list": [{"id": "watch_yeongdeungpo_artxi", "role": "watch", "tier": "1단계 (연식 업)", "name": "영등포 아트자이", "target_area_sqm": 84, "study_note": "2014년식 준신축 · 같은 신도림역 생활권에서 연식 15년 점프 비용 추적", "latest_trade": {"deal_date": "2026-12-06", "price_krw_10k": 164000, "area_sqm": 84.96, "floor": 9, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, "trade_change_pct": -0.61, "median_3m_price_10k": 162500.0, "drawdown_from_peak_pct": -0.61, "price_per_pyeong_exclu_10k": 6323, "jeonse_ratio_pct": 52.0, "monthly_trend": [{"month": "2026-07", "median_price_10k": 161000.0}, {"month": "2026-08", "median_price_10k": 160500.0}, {"month": "2026-09", "median_price_10k": 161500.0}, {"month": "2026-10", "median_price_10k": 162000.0}, {"month": "2026-11", "median_price_10k": 162500.0}, {"month": "2026-12", "median_price_10k": 163250.0}]}, {"id": "watch_sindorim_e4", "role": "watch", "tier": "2단계-A (지역 대장)", "name": "신도림 e편한세상4차", "target_area_sqm": 84, "study_note": "신도림 내 대장 단지 · 같은 동네 대장주와의 가격 탄력성/키맞추기 관찰", "latest_trade": {"deal_date": "2026-12-04", "price_krw_10k": 186500, "area_sqm": 84.91, "floor": 10, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, "trade_change_pct": -1.58, "median_3m_price_10k": 186000.0, "drawdown_from_peak_pct": -1.58, "price_per_pyeong_exclu_10k": 7242, "jeonse_ratio_pct": 50.4, "monthly_trend": [{"month": "2026-07", "median_price_10k": 185000.0}, {"month": "2026-08", "median_price_10k": 185000.0}, {"month": "2026-09", "median_price_10k": 186000.0}, {"month": "2026-10", "median_price_10k": 186000.0}, {"month": "2026-11", "median_price_10k": 186500.0}, {"month": "2026-12", "median_price_10k": 189000.0}]}, {"id": "watch_singil_estium", "role": "watch", "tier": "2단계-B (신축 대단지)", "name": "신길 래미안 에스티움", "target_area_sqm": 84, "study_note": "7호선 신풍역 초역세권 · 여의도/강남 접근 뉴타운 준신축 84㎡ 기준선", "latest_trade": {"deal_date": "2026-12-06", "price_krw_10k": 192000, "area_sqm": 84.94, "floor": 19, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, "trade_change_pct": -0.52, "median_3m_price_10k": 191000.0, "drawdown_from_peak_pct": -1.03, "price_per_pyeong_exclu_10k": 7434, "jeonse_ratio_pct": 51.0, "monthly_trend": [{"month": "2026-07", "median_price_10k": 189500.0}, {"month": "2026-08", "median_price_10k": 190500.0}, {"month": "2026-09", "median_price_10k": 191500.0}, {"month": "2026-10", "median_price_10k": 189000.0}, {"month": "2026-11", "median_price_10k": 190000.0}, {"month": "2026-12", "median_price_10k": 192500.0}]}, {"id": "watch_mapo_raemian_prugio", "role": "watch", "tier": "3단계-A (입지 점프)", "name": "마포 래미안푸르지오", "target_area_sqm": 59, "study_note": "2·5호선 대단지 · 84㎡→59㎡ 평형 축소로 핵심 상급지 진입 전략 학습", "latest_trade": {"deal_date": "2026-12-04", "price_krw_10k": 198500, "area_sqm": 59.92, "floor": 19, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, "trade_change_pct": -0.5, "median_3m_price_10k": 198250.0, "drawdown_from_peak_pct": -1.73, "price_per_pyeong_exclu_10k": 10937, "jeonse_ratio_pct": 40.7, "monthly_trend": [{"month": "2026-07", "median_price_10k": 197000.0}, {"month": "2026-08", "median_price_10k": 197000.0}, {"month": "2026-09", "median_price_10k": 198000.0}, {"month": "2026-10", "median_price_10k": 197500.0}, {"month": "2026-11", "median_price_10k": 197000.0}, {"month": "2026-12", "median_price_10k": 199000.0}]}, {"id": "watch_mokdong_hillstate", "role": "watch", "tier": "3단계-B (학군지 84)", "name": "목동 힐스테이트", "target_area_sqm": 84, "study_note": "준신축 · 목동 학군지 + 84㎡ 유지 시 필요한 최대 갈아타기 갭 체감", "latest_trade": {"deal_date": "2026-12-06", "price_krw_10k": 213500, "area_sqm": 84.97, "floor": 16, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, "trade_change_pct": 0.47, "median_3m_price_10k": 212500.0, "drawdown_from_peak_pct": -0.93, "price_per_pyeong_exclu_10k": 8267, "jeonse_ratio_pct": 45.2, "monthly_trend": [{"month": "2026-07", "median_price_10k": 209500.0}, {"month": "2026-08", "median_price_10k": 210000.0}, {"month": "2026-09", "median_price_10k": 212000.0}, {"month": "2026-10", "median_price_10k": 212000.0}, {"month": "2026-11", "median_price_10k": 214000.0}, {"month": "2026-12", "median_price_10k": 213500.0}]}], "notable_trades": [{"property_id": "base_sindorim_daelim1", "property_name": "신도림 대림1차", "tier": "기준 (내 집)", "deal_date": "2026-12-05", "price_krw_10k": 142500, "floor": 15, "tags": ["신고가"], "vs_median_pct": 2.5}, {"property_id": "watch_yeongdeungpo_artxi", "property_name": "영등포 아트자이", "tier": "1단계 (연식 업)", "deal_date": "2026-12-05", "price_krw_10k": 165000, "floor": 3, "tags": ["신고가"], "vs_median_pct": 1.5}, {"property_id": "watch_yeongdeungpo_artxi", "property_name": "영등포 아트자이", "tier": "1단계 (연식 업)", "deal_date": "2026-12-04", "price_krw_10k": 152500, "floor": 5, "tags": ["급매"], "vs_median_pct": -6.2}, {"property_id": "watch_sindorim_e4", "property_name": "신도림 e편한세상4차", "tier": "2단계-A (지역 대장)", "deal_date": "2026-12-03", "price_krw_10k": 189500, "floor": 5, "tags": ["신고가"], "vs_median_pct": 1.9}, {"property_id": "watch_sindorim_e4", "property_name": "신도림 e편한세상4차", "tier": "2단계-A (지역 대장)", "deal_date": "2026-12-02", "price_krw_10k": 188500, "floor": 5, "tags": ["신고가"], "vs_median_pct": 1.3}, {"property_id": "watch_singil_estium", "property_name": "신길 래미안 에스티움", "tier": "2단계-B (신축 대단지)", "deal_date": "2026-12-02", "price_krw_10k": 192000, "floor": 11, "tags": ["신고가"], "vs_median_pct": 0.5}, {"property_id": "watch_singil_estium", "property_name": "신길 래미안 에스티움", "tier": "2단계-B (신축 대단지)", "deal_date": "2026-12-02", "price_krw_10k": 194000, "floor": 16, "tags": ["신고가"], "vs_median_pct": 1.6}, {"property_id": "watch_mapo_raemian_prugio", "property_name": "마포 래미안푸르지오", "tier": "3단계-A (입지 점프)", "deal_date": "2026-12-01", "price_krw_10k": 202000, "floor": 28, "tags": ["신고가"], "vs_median_pct": 1.9}, {"property_id": "watch_mokdong_hillstate", "property_name": "목동 힐스테이트", "tier": "3단계-B (학군지 84)", "deal_date": "2026-11-30", "price_krw_10k": 215500, "floor": 13, "tags": ["신고가"], "vs_median_pct": 1.4}], "financial_summary": {"enabled": false, "base_property_median_10k": 139000.0, "existing_mortgage_10k": 30000.0, "available_cash_10k": 15000.0, "annual_income_10k": 10000.0, "expected_mortgage_rate_pct": 4.2, "loan_term_years": 30, "ltv_limit_pct": 70.0, "dsr_limit_pct": 40.0, "transaction_cost_pct": 3.5, "dsr_max_loan_10k": 68163.9}}, "recent_trades": {"base_sindorim_daelim1": [{"deal_date": "2026-10-18", "price_krw_10k": 137500, "area_sqm": 84.88, "floor": 8, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-10-19", "price_krw_10k": 138500, "area_sqm": 84.88, "floor": 21, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-10-21", "price_krw_10k": 138000, "area_sqm": 84.88, "floor": 21, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-11-08", "price_krw_10k": 141000, "area_sqm": 84.88, "floor": 23, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-11-16", "price_krw_10k": 141500, "area_sqm": 84.88, "floor": 18, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-11-17", "price_krw_10k": 139000, "area_sqm": 84.88, "floor": 6, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-02", "price_krw_10k": 140000, "area_sqm": 84.88, "floor": 17, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-03", "price_krw_10k": 141500, "area_sqm": 84.88, "floor": 8, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-05", "price_krw_10k": 139000, "area_sqm": 84.88, "floor": 11, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-05", "price_krw_10k": 142500, "area_sqm": 84.88, "floor": 15, "apt_name": "신도림대림1차", "umd_nm": "신도림동", "lawd_cd": "11530"}], "watch_yeongdeungpo_artxi": [{"deal_date": "2026-10-14", "price_krw_10k": 162500, "area_sqm": 84.96, "floor": 24, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-10-18", "price_krw_10k": 162000, "area_sqm": 84.96, "floor": 29, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-10-22", "price_krw_10k": 160500, "area_sqm": 84.96, "floor": 20, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-11-08", "price_krw_10k": 162500, "area_sqm": 84.96, "floor": 21, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-11-13", "price_krw_10k": 163000, "area_sqm": 84.96, "floor": 14, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-11-20", "price_krw_10k": 161500, "area_sqm": 84.96, "floor": 31, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-12-03", "price_krw_10k": 162500, "area_sqm": 84.96, "floor": 5, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-12-04", "price_krw_10k": 152500, "area_sqm": 84.96, "floor": 5, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-12-05", "price_krw_10k": 165000, "area_sqm": 84.96, "floor": 3, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}, {"deal_date": "2026-12-06", "price_krw_10k": 164000, "area_sqm": 84.96, "floor": 9, "apt_name": "영등포아트자이", "umd_nm": "도림동", "lawd_cd": "11560"}], "watch_sindorim_e4": [{"deal_date": "2026-10-14", "price_krw_10k": 186000, "area_sqm": 84.91, "floor": 3, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-10-19", "price_krw_10k": 184500, "area_sqm": 84.91, "floor": 16, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-10-21", "price_krw_10k": 186000, "area_sqm": 84.91, "floor": 24, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-11-06", "price_krw_10k": 185500, "area_sqm": 84.91, "floor": 19, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-11-11", "price_krw_10k": 186500, "area_sqm": 84.91, "floor": 3, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-11-12", "price_krw_10k": 187500, "area_sqm": 84.91, "floor": 12, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-02", "price_krw_10k": 188500, "area_sqm": 84.91, "floor": 5, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-03", "price_krw_10k": 189500, "area_sqm": 84.91, "floor": 5, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-03", "price_krw_10k": 189500, "area_sqm": 84.91, "floor": 15, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}, {"deal_date": "2026-12-04", "price_krw_10k": 186500, "area_sqm": 84.91, "floor": 10, "apt_name": "신도림4차e편한세상", "umd_nm": "신도림동", "lawd_cd": "11530"}], "watch_singil_estium": [{"deal_date": "2026-10-02", "price_krw_10k": 190000, "area_sqm": 84.94, "floor": 7, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-10-20", "price_krw_10k": 189000, "area_sqm": 84.94, "floor": 25, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-10-26", "price_krw_10k": 189000, "area_sqm": 84.94, "floor": 23, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-11-04", "price_krw_10k": 190000, "area_sqm": 84.94, "floor": 22, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-11-06", "price_krw_10k": 191000, "area_sqm": 84.94, "floor": 9, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-11-18", "price_krw_10k": 189500, "area_sqm": 84.94, "floor": 26, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-12-02", "price_krw_10k": 192000, "area_sqm": 84.94, "floor": 11, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-12-02", "price_krw_10k": 194000, "area_sqm": 84.94, "floor": 16, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-12-03", "price_krw_10k": 193000, "area_sqm": 84.94, "floor": 7, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}, {"deal_date": "2026-12-06", "price_krw_10k": 192000, "area_sqm": 84.94, "floor": 19, "apt_name": "래미안에스티움", "umd_nm": "신길동", "lawd_cd": "11560"}], "watch_mapo_raemian_prugio": [{"deal_date": "2026-10-03", "price_krw_10k": 198500, "area_sqm": 59.92, "floor": 22, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-10-05", "price_krw_10k": 196500, "area_sqm": 59.92, "floor": 7, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-10-24", "price_krw_10k": 197500, "area_sqm": 59.92, "floor": 4, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-11-02", "price_krw_10k": 196500, "area_sqm": 59.92, "floor": 19, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-11-04", "price_krw_10k": 197000, "area_sqm": 59.92, "floor": 7, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-11-15", "price_krw_10k": 197000, "area_sqm": 59.92, "floor": 3, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-12-01", "price_krw_10k": 202000, "area_sqm": 59.92, "floor": 28, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-12-02", "price_krw_10k": 198500, "area_sqm": 59.92, "floor": 16, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-12-03", "price_krw_10k": 199500, "area_sqm": 59.92, "floor": 26, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}, {"deal_date": "2026-12-04", "price_krw_10k": 198500, "area_sqm": 59.92, "floor": 19, "apt_name": "마포래미안푸르지오", "umd_nm": "아현동", "lawd_cd": "11440"}], "watch_mokdong_hillstate": [{"deal_date": "2026-10-03", "price_krw_10k": 212000, "area_sqm": 84.97, "floor": 8, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-10-12", "price_krw_10k": 212500, "area_sqm": 84.97, "floor": 8, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-10-16", "price_krw_10k": 211000, "area_sqm": 84.97, "floor": 15, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-11-17", "price_krw_10k": 214500, "area_sqm": 84.97, "floor": 20, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-11-22", "price_krw_10k": 213500, "area_sqm": 84.97, "floor": 8, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-11-23", "price_krw_10k": 212500, "area_sqm": 84.97, "floor": 6, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-11-30", "price_krw_10k": 215500, "area_sqm": 84.97, "floor": 13, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-12-02", "price_krw_10k": 214500, "area_sqm": 84.97, "floor": 21, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-12-05", "price_krw_10k": 212500, "area_sqm": 84.97, "floor": 20, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}, {"deal_date": "2026-12-06", "price_krw_10k": 213500, "area_sqm": 84.97, "floor": 16, "apt_name": "목동힐스테이트", "umd_nm": "신정동", "lawd_cd": "11470"}]}};
+    const SUMMARY = PAYLOAD.summary;
+    const RECENT_TRADES = PAYLOAD.recent_trades;
+    const COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
+    const STORAGE_KEY = "homeradar_budget_v1";
+    const THEME_KEY = "homeradar_theme_v1";
+
+    const baseProp = SUMMARY.base_property;
+    const allProps = [baseProp, ...SUMMARY.watch_list].map((p, idx) => ({
+      ...p,
+      _order: idx,
+      _color: COLORS[idx % COLORS.length],
+    }));
+    const watchProps = allProps.slice(1);
+    const finInit = SUMMARY.financial_summary || {};
+    const TX_COST_PCT = finInit.transaction_cost_pct ?? 3.5;
+    const DSR_LIMIT_PCT = finInit.dsr_limit_pct ?? 40.0;
+    const TERM_YEARS = finInit.loan_term_years ?? 30;
+    const DEFAULTS = {
+      mortgage: finInit.enabled ? +(finInit.existing_mortgage_10k / 10000).toFixed(1) : 3.0,
+      cash: finInit.enabled ? +(finInit.available_cash_10k / 10000).toFixed(2) : 1.5,
+      income: finInit.enabled ? +(finInit.annual_income_10k / 10000).toFixed(1) : 1.0,
+      rate: finInit.enabled ? +finInit.expected_mortgage_rate_pct.toFixed(1) : 4.2,
+      ltv: finInit.enabled ? Math.round(finInit.ltv_limit_pct) : 70,
+    };
+
+    let chartMode = "price";
+    let focusedPropId = null;
+    let expandedPropId = null;
+    let sortKey = "order";
+    let deferredInstallPrompt = null;
+
+    function fmtEok(manwon, signed = false) {
+      if (manwon == null || Number.isNaN(manwon)) return "-";
+      const rounded = Math.round(manwon);
+      const sign = rounded < 0 ? "-" : (signed && rounded > 0 ? "+" : "");
+      const abs = Math.abs(rounded);
+      const eok = Math.floor(abs / 10000);
+      const man = abs % 10000;
+      if (eok > 0 && man > 0) return `${sign}${eok}억 ${man.toLocaleString()}만`;
+      if (eok > 0) return `${sign}${eok}억`;
+      return `${sign}${man.toLocaleString()}만`;
+    }
+
+    function fmtEokDec(manwon, signed = false) {
+      if (manwon == null || Number.isNaN(manwon)) return "-";
+      const v = manwon / 10000;
+      return signed ? `${v >= 0 ? "+" : ""}${v.toFixed(2)}억` : `${v.toFixed(2)}억`;
+    }
+
+    function calcDsrMaxLoan10k(annualIncome10k, dsrPct, ratePct, years) {
+      const maxMonthly = (annualIncome10k * (dsrPct / 100)) / 12;
+      const n = years * 12;
+      const r = (ratePct / 100) / 12;
+      if (r <= 0) return maxMonthly * n;
+      return maxMonthly * ((1 - Math.pow(1 + r, -n)) / r);
+    }
+
+    function calcMonthlyPmt10k(principal10k, ratePct, years) {
+      if (principal10k <= 0) return 0;
+      const n = years * 12;
+      const r = (ratePct / 100) / 12;
+      if (r <= 0) return principal10k / n;
+      return principal10k * ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function applyBudgetInputs(vals) {
+      document.getElementById("slMortgage").value = vals.mortgage;
+      document.getElementById("slCash").value = vals.cash;
+      document.getElementById("quickCashSlider").value = vals.cash;
+      document.getElementById("slIncome").value = vals.income;
+      document.getElementById("slRate").value = vals.rate;
+      document.getElementById("slLtv").value = vals.ltv;
+    }
+
+    function saveBudgetLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mortgage: parseFloat(document.getElementById("slMortgage").value),
+          cash: parseFloat(document.getElementById("slCash").value),
+          income: parseFloat(document.getElementById("slIncome").value),
+          rate: parseFloat(document.getElementById("slRate").value),
+          ltv: parseFloat(document.getElementById("slLtv").value),
+        }));
+      } catch (_) {}
+    }
+
+    function loadBudgetLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULTS;
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULTS, ...parsed };
+      } catch (_) {
+        return DEFAULTS;
+      }
+    }
+
+    function initApp() {
+      const meta = SUMMARY.metadata;
+      document.getElementById("subtitle").textContent =
+        `${baseProp.name} ${baseProp.target_area_sqm}㎡ · ${meta.iso_week}`;
+      const srcPill = document.getElementById("sourcePill");
+      const isLive = meta.status === "live" || (meta.data_source === "molit_api" && meta.status !== "cached_fallback" && meta.status !== "fallback");
+      if (!isLive) {
+        srcPill.textContent = "Mock/시드";
+        srcPill.className = "pill mock";
+      } else {
+        srcPill.textContent = "실거래";
+        srcPill.className = "pill live";
+      }
+      const warns = [...(meta.warnings || []), ...(meta.diagnostics || [])];
+      if (warns.length > 0) {
+        const strip = document.getElementById("warnStrip");
+        strip.style.display = "block";
+        strip.textContent = `⚠️ ${warns[0]}`;
+      }
+      document.getElementById("ladderSub").textContent = `내 집 ${fmtEokDec(baseProp.median_3m_price_10k)} 기준`;
+      document.getElementById("propCount").textContent = `${allProps.length}곳`;
+
+      // Restore theme & budget from localStorage
+      try {
+        if (localStorage.getItem(THEME_KEY) === "dark") {
+          document.documentElement.classList.add("dark");
+          document.getElementById("themeBtn").textContent = "라이트";
+        }
+      } catch (_) {}
+      applyBudgetInputs(loadBudgetLocal());
+
+      // Hide install button if already running as installed standalone PWA
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        document.getElementById("installBtn").style.display = "none";
+      }
+
+      // Register Service Worker on HTTPS or localhost
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    }
+
+    function getSim() {
+      const mortgage10k = parseFloat(document.getElementById("slMortgage").value) * 10000;
+      const cash10k = parseFloat(document.getElementById("slCash").value) * 10000;
+      const income10k = parseFloat(document.getElementById("slIncome").value) * 10000;
+      const ratePct = parseFloat(document.getElementById("slRate").value);
+      const ltvPct = parseFloat(document.getElementById("slLtv").value);
+      const baseMedian = baseProp.median_3m_price_10k || 0;
+
+      const homeEquity = Math.max(0, baseMedian - mortgage10k);
+      const ownCapital = homeEquity + cash10k;
+      const dsrMaxLoan = calcDsrMaxLoan10k(income10k, DSR_LIMIT_PCT, ratePct, TERM_YEARS);
+      const txRate = TX_COST_PCT / 100;
+      const ltvRate = ltvPct / 100;
+      const vDsr = (ownCapital + dsrMaxLoan) / (1 + txRate);
+      const vLtv = (1 + txRate - ltvRate) > 0 ? ownCapital / (1 + txRate - ltvRate) : Infinity;
+      const maxPrice = Math.min(vDsr, vLtv);
+      const binding = vDsr <= vLtv ? "DSR" : "LTV";
+      return {
+        mortgage10k, cash10k, income10k, ratePct, ltvPct,
+        baseMedian, homeEquity, ownCapital, dsrMaxLoan, maxPrice, binding, txRate, ltvRate
+      };
+    }
+
+    function renderAllBudgetViews() {
+      const s = getSim();
+      document.getElementById("valMortgage").textContent = fmtEokDec(s.mortgage10k);
+      document.getElementById("valCash").textContent = fmtEokDec(s.cash10k);
+      document.getElementById("valIncome").textContent = fmtEokDec(s.income10k);
+      document.getElementById("valRate").textContent = `${s.ratePct.toFixed(1)}%`;
+      document.getElementById("valLtv").textContent = `${s.ltvPct.toFixed(0)}%`;
+      document.getElementById("quickCashLabel").textContent =
+        `${fmtEokDec(s.cash10k)} · 최대 ${fmtEokDec(s.maxPrice)}`;
+
+      document.getElementById("budgetSummary").innerHTML = `
+        <div class="b-row"><span>내 집 순자산 (매도가-대출)</span><strong>${fmtEok(s.homeEquity)}</strong></div>
+        <div class="b-row"><span>보유 자기자본 (순자산+현금)</span><strong>${fmtEok(s.ownCapital)}</strong></div>
+        <div class="b-row"><span>DSR ${DSR_LIMIT_PCT}% 최대 주담대</span><strong>${fmtEok(s.dsrMaxLoan)}</strong></div>
+        <div class="b-row accent"><span>최대 가용 매수가 (${s.binding})</span><span>${fmtEok(s.maxPrice)}</span></div>
+      `;
+
+      document.getElementById("rateGrid").innerHTML = [-0.5, 0, 0.5].map(delta => {
+        const r = Math.max(1.0, s.ratePct + delta);
+        const loan = calcDsrMaxLoan10k(s.income10k, DSR_LIMIT_PCT, r, TERM_YEARS);
+        const vDsr = (s.ownCapital + loan) / (1 + s.txRate);
+        const vLtv = (1 + s.txRate - s.ltvRate) > 0 ? s.ownCapital / (1 + s.txRate - s.ltvRate) : Infinity;
+        const maxP = Math.min(vDsr, vLtv);
+        const pmt1 = calcMonthlyPmt10k(10000, r, TERM_YEARS);
+        return `
+          <div class="rate-box">
+            <span style="color:var(--muted);">${delta === 0 ? "기준" : `${delta > 0 ? "+" : ""}${delta.toFixed(1)}%p`} (${r.toFixed(1)}%)</span>
+            <b>${fmtEokDec(maxP)}</b>
+            <span style="color:var(--muted);">1억/월${Math.round(pmt1)}만</span>
+          </div>
+        `;
+      }).join("");
+
+      const maxScale = Math.max(
+        s.maxPrice * 1.05,
+        ...watchProps.map(p => (p.median_3m_price_10k || 0) * (1 + s.txRate) * 1.04),
+        230000
+      );
+
+      let feasibleCnt = 0;
+      let minGapProp = null;
+
+      document.getElementById("ladderList").innerHTML = watchProps.map(p => {
+        const med = p.median_3m_price_10k || 0;
+        const rawGap = med - s.baseMedian;
+        const txCost = med * s.txRate;
+        const totalGap = rawGap + txCost;
+        const reqLoan = Math.max(0, med + txCost - s.ownCapital);
+        const maxLoanTarget = Math.min(med * s.ltvRate, s.dsrMaxLoan);
+        const surplus = maxLoanTarget - reqLoan;
+        const pmt = calcMonthlyPmt10k(reqLoan, s.ratePct, TERM_YEARS);
+
+        if (!minGapProp || rawGap < minGapProp.rawGap) {
+          minGapProp = { name: p.name, rawGap, totalGap };
+        }
+
+        let bCls = "need", bTxt = `부족 ${fmtEokDec(Math.abs(surplus))}`;
+        if (surplus >= 0) {
+          feasibleCnt++;
+          bCls = "ok";
+          bTxt = `진입 가능`;
+        } else if (surplus >= -5000) {
+          bCls = "close";
+          bTxt = `소폭 부족`;
+        }
+
+        const basePct = (s.baseMedian / maxScale) * 100;
+        const gapPct = Math.max(0, rawGap / maxScale) * 100;
+        const txPct = (txCost / maxScale) * 100;
+        const markPct = Math.min(99, (s.maxPrice * (1 + s.txRate) / maxScale) * 100);
+
+        return `
+          <article class="ladder-card">
+            <div class="ladder-head">
+              <div>
+                <div class="tier-chip">${p.tier}</div>
+                <div class="apt-title">${p.name} <span class="apt-sub">${p.target_area_sqm}㎡</span></div>
+                <div class="apt-sub">3개월 중간값 ${fmtEok(med)}</div>
+              </div>
+              <span class="status-badge ${bCls}">${bTxt}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-seg" style="left:0; width:${basePct.toFixed(1)}%; background:var(--c1); opacity:0.45;"></div>
+              <div class="bar-seg" style="left:${basePct.toFixed(1)}%; width:${gapPct.toFixed(1)}%; background:${surplus >= 0 ? 'var(--success)' : 'var(--muted)'}; opacity:0.8;"></div>
+              <div class="bar-seg" style="left:${(basePct + gapPct).toFixed(1)}%; width:${txPct.toFixed(1)}%; background:var(--warning); opacity:0.8;"></div>
+              <div class="bar-marker" style="left:${markPct.toFixed(1)}%;"></div>
+            </div>
+            <div class="ladder-nums">
+              <div><span>단순 갭</span><strong>${fmtEokDec(rawGap, true)}</strong></div>
+              <div><span>부대비 포함</span><strong>${fmtEokDec(totalGap, true)}</strong></div>
+              <div><span>예상 월원리금</span><strong>월 ${Math.round(pmt).toLocaleString()}만</strong></div>
+            </div>
+            <div class="study-note">💡 ${p.study_note || ""}</div>
+          </article>
+        `;
+      }).join("");
+
+      const notables = SUMMARY.notable_trades || [];
+      const bargainCnt = notables.filter(n => n.tags.includes("급매")).length;
+      const highCnt = notables.filter(n => n.tags.includes("신고가")).length;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">내 아파트 (${baseProp.target_area_sqm}㎡)</div>
+          <div class="kpi-value">${fmtEokDec(baseProp.median_3m_price_10k)}</div>
+          <div class="kpi-sub">전세가율 ${baseProp.jeonse_ratio_pct ?? "-"}%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">최소 1단계 갭</div>
+          <div class="kpi-value" style="color:var(--primary);">${minGapProp ? fmtEokDec(minGapProp.rawGap, true) : "-"}</div>
+          <div class="kpi-sub">${minGapProp ? minGapProp.name : "-"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">시뮬 최대 예산</div>
+          <div class="kpi-value" style="color:var(--success);">${fmtEokDec(s.maxPrice)}</div>
+          <div class="kpi-sub">사정권 ${feasibleCnt}/${watchProps.length}곳 (${s.binding})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2주 특이 거래</div>
+          <div class="kpi-value">${notables.length}건</div>
+          <div class="kpi-sub">급매 ${bargainCnt} · 신고가 ${highCnt}</div>
+        </div>
+      `;
+    }
+
+    function renderChart() {
+      const svg = document.getElementById("trendSvg");
+      const readout = document.getElementById("chartReadout");
+      const legend = document.getElementById("chartLegend");
+      const isWide = document.body.classList.contains("wide-mode");
+
+      const W = isWide ? 920 : 360;
+      const H = isWide ? 280 : 225;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const months = [...new Set(allProps.flatMap(p => (p.monthly_trend || []).map(m => m.month)))].sort();
+      const baseByMonth = Object.fromEntries((baseProp.monthly_trend || []).map(m => [m.month, m.median_price_10k / 10000]));
+      const targetProps = chartMode === "price" ? allProps : watchProps;
+
+      document.getElementById("chartTitle").textContent =
+        chartMode === "price" ? "최근 6개월 실거래가 추이" : "내 집 대비 갭(Gap) 추이";
+      document.getElementById("chartUnit").textContent =
+        chartMode === "price" ? "월별 중간값 (억원)" : "내 집 대비 차액 (+억원)";
+
+      const seriesList = targetProps.map(p => {
+        const byM = Object.fromEntries((p.monthly_trend || []).map(m => [m.month, m.median_price_10k / 10000]));
+        let last = Object.values(byM)[0] || 0;
+        const values = months.map(m => {
+          if (byM[m] != null) last = byM[m];
+          return chartMode === "price" ? last : +(last - (baseByMonth[m] ?? (baseProp.median_3m_price_10k / 10000))).toFixed(2);
+        });
+        return { prop: p, values };
+      });
+
+      const flat = seriesList.flatMap(s => s.values);
+      const yMin = Math.floor(Math.min(...flat) - 0.8);
+      const yMax = Math.ceil(Math.max(...flat) + 0.8);
+      const pad = { l: 40, r: 14, t: 14, b: 28 };
+      const plotW = W - pad.l - pad.r;
+      const plotH = H - pad.t - pad.b;
+      const xAt = i => pad.l + (months.length > 1 ? (i / (months.length - 1)) * plotW : plotW / 2);
+      const yAt = v => pad.t + plotH - ((v - yMin) / (yMax - yMin || 1)) * plotH;
+
+      const step = (yMax - yMin) > 7 ? 2 : 1;
+      let html = "";
+      for (let y = yMin; y <= yMax; y += step) {
+        const py = yAt(y);
+        html += `<line x1="${pad.l}" y1="${py}" x2="${W - pad.r}" y2="${py}" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1"/>`;
+        html += `<text x="${pad.l - 6}" y="${py + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5">${chartMode === "gap" && y > 0 ? "+" : ""}${y}억</text>`;
+      }
+      months.forEach((m, i) => {
+        html += `<text x="${xAt(i)}" y="${H - 6}" text-anchor="middle" fill="var(--muted)" font-size="10.5">${m.slice(2)}</text>`;
+      });
+
+      seriesList.forEach(({ prop, values }) => {
+        const dimmed = focusedPropId && focusedPropId !== prop.id;
+        const opacity = dimmed ? 0.18 : 1;
+        const sw = focusedPropId === prop.id ? 3.2 : (prop.role === "base" ? 2.6 : 2.1);
+        const pts = values.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+        html += `<polyline fill="none" stroke="${prop._color}" stroke-width="${sw}" opacity="${opacity}" ${prop.role === "base" ? 'stroke-dasharray="5,3"' : ''} points="${pts}"/>`;
+        values.forEach((v, i) => {
+          html += `<circle class="pt" data-pid="${prop.id}" data-mi="${i}" cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="${isWide ? 4.5 : 5}" fill="${prop._color}" stroke="var(--surface)" stroke-width="1.5" opacity="${opacity}" style="cursor:pointer;"/>`;
+        });
+      });
+
+      svg.innerHTML = html;
+
+      svg.querySelectorAll(".pt").forEach(el => {
+        const showPoint = () => {
+          const pid = el.getAttribute("data-pid");
+          const mi = parseInt(el.getAttribute("data-mi"), 10);
+          const s = seriesList.find(x => x.prop.id === pid);
+          if (!s) return;
+          const v = s.values[mi];
+          const month = months[mi];
+          const bVal = baseByMonth[month];
+          const extra = chartMode === "price" && s.prop.role !== "base" && bVal
+            ? ` (갭 +${(v - bVal).toFixed(2)}억)` : "";
+          readout.innerHTML = `
+            <span><strong style="color:var(--text);">${s.prop.name}</strong> · ${month}</span>
+            <strong style="color:${s.prop._color}; font-variant-numeric:tabular-nums;">${chartMode === "gap" ? "+" : ""}${v.toFixed(2)}억${extra}</strong>
+          `;
+        };
+        el.addEventListener("click", showPoint);
+        el.addEventListener("mouseenter", showPoint);
+      });
+
+      legend.innerHTML = targetProps.map(p => {
+        const active = focusedPropId === p.id;
+        return `
+          <button class="legend-chip" data-id="${p.id}" style="opacity:${focusedPropId && !active ? 0.45 : 1}; border-color:${active ? p._color : 'var(--border)'};">
+            <span class="dot" style="background:${p._color};"></span>
+            <span>${p.name}</span>
+          </button>
+        `;
+      }).join("");
+
+      legend.querySelectorAll(".legend-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          focusedPropId = focusedPropId === id ? null : id;
+          renderChart();
+        });
+      });
+    }
+
+    function renderPropCards() {
+      const sorted = [...allProps].sort((a, b) => {
+        const getter = {
+          order: x => x._order,
+          median: x => -(x.median_3m_price_10k ?? 0),
+          pyeong: x => -(x.price_per_pyeong_exclu_10k ?? 0),
+          jeonse: x => -(x.jeonse_ratio_pct ?? 0),
+        }[sortKey];
+        return getter(a) - getter(b);
+      });
+
+      document.getElementById("propCards").innerHTML = sorted.map(p => {
+        const lt = p.latest_trade;
+        const isOpen = expandedPropId === p.id;
+        const trades = (RECENT_TRADES[p.id] || []).slice(-5).reverse();
+        const drawer = isOpen ? `
+          <div class="trade-drawer">
+            <div style="font-size:11px; color:var(--muted);">💡 ${p.study_note || ""} (최근 매매 ${p.trade_count_12m ?? trades.length}건)</div>
+            ${trades.map(t => `
+              <div class="trade-row">
+                <strong>${fmtEok(t.price_krw_10k)}</strong>
+                <span style="color:var(--muted);">${t.deal_date} · ${t.floor ?? "-"}층 · ${t.area_sqm}㎡</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
+        return `
+          <div class="prop-card" data-pid="${p.id}">
+            <div class="prop-card-top">
+              <div>
+                <span class="tier-chip" style="margin-right:4px;">${p.tier}</span>
+                <strong style="font-size:14px;">${p.name}</strong>
+                <span style="font-size:11.5px; color:var(--muted);"> ${p.target_area_sqm}㎡</span>
+              </div>
+              <span style="font-size:12px; color:var(--muted);">${isOpen ? "▲" : "▼"}</span>
+            </div>
+            <div class="prop-metrics">
+              <div><span>3M 중간값</span><strong>${fmtEokDec(p.median_3m_price_10k)}</strong></div>
+              <div><span>최근 실거래</span><strong>${lt ? fmtEokDec(lt.price_krw_10k) : "-"}</strong></div>
+              <div><span>평당가</span><strong>${p.price_per_pyeong_exclu_10k ? `${p.price_per_pyeong_exclu_10k.toLocaleString()}만` : "-"}</strong></div>
+              <div><span>전세가율</span><strong>${p.jeonse_ratio_pct != null ? `${p.jeonse_ratio_pct.toFixed(1)}%` : "-"}</strong></div>
+            </div>
+            ${drawer}
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".prop-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const pid = card.getAttribute("data-pid");
+          expandedPropId = expandedPropId === pid ? null : pid;
+          renderPropCards();
+        });
+      });
+    }
+
+    function renderNotables() {
+      const list = SUMMARY.notable_trades || [];
+      document.getElementById("notableCount").textContent = `${list.length}건`;
+      const el = document.getElementById("notableFeed");
+      if (!list.length) {
+        el.innerHTML = `<div class="feed-card" style="color:var(--muted);">최근 2주 특이 거래가 없습니다.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(n => {
+        const tags = n.tags.map(t => {
+          const cls = t === "급매" ? "bargain" : (t === "신고가" ? "high" : "strong");
+          return `<span class="tag ${cls}">${t}</span>`;
+        }).join("");
+        const vs = n.vs_median_pct != null ? `${n.vs_median_pct >= 0 ? "+" : ""}${n.vs_median_pct.toFixed(1)}%` : "";
+        return `
+          <div class="feed-card">
+            <div style="margin-bottom:4px;">${tags}<strong>${n.property_name}</strong> <span style="color:var(--muted); font-size:11px;">${n.tier || ""}</span></div>
+            <div style="display:flex; justify-content:space-between; font-variant-numeric:tabular-nums;">
+              <strong>${fmtEok(n.price_krw_10k)}</strong>
+              <span style="color:var(--muted); font-size:11px;">${n.deal_date} · ${n.floor ?? "-"}층 (${vs})</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === `panel-${tab}`);
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+      });
+      if (tab === "trend") renderChart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Event bindings
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    ["slMortgage", "slCash", "slIncome", "slRate", "slLtv"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "slCash") {
+          document.getElementById("quickCashSlider").value = document.getElementById("slCash").value;
+        }
+        saveBudgetLocal();
+        renderAllBudgetViews();
+      });
+    });
+
+    document.getElementById("quickCashSlider").addEventListener("input", e => {
+      document.getElementById("slCash").value = e.target.value;
+      saveBudgetLocal();
+      renderAllBudgetViews();
+    });
+
+    document.getElementById("resetBudgetBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      applyBudgetInputs(DEFAULTS);
+      renderAllBudgetViews();
+      showToast("기본값으로 초기화했습니다");
+    });
+
+    document.getElementById("modePrice").addEventListener("click", () => {
+      chartMode = "price";
+      document.getElementById("modePrice").classList.add("active");
+      document.getElementById("modeGap").classList.remove("active");
+      focusedPropId = null;
+      renderChart();
+    });
+    document.getElementById("modeGap").addEventListener("click", () => {
+      chartMode = "gap";
+      document.getElementById("modeGap").classList.add("active");
+      document.getElementById("modePrice").classList.remove("active");
+      focusedPropId = null;
+      renderChart();
+    });
+
+    document.querySelectorAll(".sort-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        sortKey = btn.getAttribute("data-sort");
+        document.querySelectorAll(".sort-chip").forEach(b => b.classList.toggle("active", b === btn));
+        renderPropCards();
+      });
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = dark ? "라이트" : "다크";
+      try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (_) {}
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", async () => {
+      showToast("최신 데이터 확인 중...");
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update()));
+        }
+      } catch (_) {}
+      location.reload();
+    });
+
+    document.getElementById("wideBtn").addEventListener("click", () => {
+      const wide = document.body.classList.toggle("wide-mode");
+      document.getElementById("wideBtn").textContent = wide ? "모바일" : "PC";
+      renderChart();
+    });
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    document.getElementById("installBtn").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById("installModal").classList.add("open");
+      }
+    });
+    document.getElementById("closeInstallModal").addEventListener("click", () => {
+      document.getElementById("installModal").classList.remove("open");
+    });
+    document.getElementById("installModal").addEventListener("click", e => {
+      if (e.target.id === "installModal") e.target.classList.remove("open");
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      const s = getSim();
+      const snippet = JSON.stringify({
+        enabled: true,
+        available_cash_krw_10k: Math.round(s.cash10k),
+        existing_mortgage_krw_10k: Math.round(s.mortgage10k),
+        annual_income_krw_10k: Math.round(s.income10k),
+        expected_mortgage_rate_pct: Number(s.ratePct.toFixed(1)),
+        loan_term_years: TERM_YEARS,
+        ltv_limit_pct: Number(s.ltvPct.toFixed(1)),
+        dsr_limit_pct: DSR_LIMIT_PCT,
+        transaction_cost_pct: TX_COST_PCT
+      }, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(() => showToast("자금 조건 JSON 복사 완료!"));
+      } else {
+        showToast("클립보드 권한이 없어 수동 복사가 필요합니다.");
+      }
+    });
+
+    initApp();
+    renderAllBudgetViews();
+    renderChart();
+    renderPropCards();
+    renderNotables();
+  </script>
+</body>
+</html>
