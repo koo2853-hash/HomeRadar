@@ -424,6 +424,36 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .ladder-nums div span { display: block; color: var(--muted); font-size: 10.5px; }
     .ladder-nums div strong { font-size: 12.5px; font-variant-numeric: tabular-nums; }
     .study-note { font-size: 11px; color: var(--muted); margin-top: 7px; }
+    .asking-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+    .naver-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      text-decoration: none; background: rgba(3, 199, 90, 0.13); color: #03a94d;
+      white-space: nowrap;
+    }
+    html.dark .naver-link { background: rgba(3, 199, 90, 0.18); color: #2ee87c; }
+    .asking-input-wrap {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted);
+    }
+    .asking-input {
+      width: 68px; padding: 4px 7px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 12px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums;
+    }
+    .asking-diff {
+      font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: var(--primary-soft); color: var(--primary); font-variant-numeric: tabular-nums;
+    }
+    .base-asking-bar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; box-shadow: var(--shadow); font-size: 11.5px;
+    }
 
     .slider-block { margin-bottom: 14px; }
     .slider-row {
@@ -667,6 +697,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <input id="quickCashSlider" type="range" min="0" max="8" step="0.25" value="1.5" />
           </div>
 
+          <div class="seg-toggle" style="margin-bottom:10px;">
+            <button id="basisReal" class="active">실거래가 기준</button>
+            <button id="basisAsking">호가 반영 기준</button>
+          </div>
+
+          <div class="base-asking-bar">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="font-size:12px;">내 집 호가</strong>
+              <a id="baseNaverLink" class="naver-link" href="#" target="_blank" rel="noopener noreferrer">네이버 매물 ↗</a>
+            </div>
+            <div class="asking-input-wrap">
+              <input id="baseAskingInput" class="asking-input" type="number" inputmode="decimal" step="0.1" min="1" max="100" placeholder="예: 15.0" />
+              <span>억</span>
+              <span id="baseAskingDiff" class="asking-diff" style="display:none;"></span>
+            </div>
+          </div>
+
           <div class="sec-head" style="padding: 0 2px;">
             <h2>갈아타기 3단계 사다리</h2>
             <span id="ladderSub">내 집 13.98억 기준</span>
@@ -757,6 +804,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const RECENT_TRADES = PAYLOAD.recent_trades;
     const COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
     const STORAGE_KEY = "homeradar_budget_v1";
+    const ASKING_KEY = "homeradar_asking_v1";
     const THEME_KEY = "homeradar_theme_v1";
 
     const baseProp = SUMMARY.base_property;
@@ -778,11 +826,44 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       ltv: finInit.enabled ? Math.round(finInit.ltv_limit_pct) : 70,
     };
 
+    let priceBasis = "real"; // "real" | "asking"
+    let askingPrices = {};   // { [propId]: eokNumber }
     let chartMode = "price";
     let focusedPropId = null;
     let expandedPropId = null;
     let sortKey = "order";
     let deferredInstallPrompt = null;
+
+    function buildNaverUrl(prop) {
+      if (prop.naver_complex_no) {
+        return `https://fin.land.naver.com/complexes/${encodeURIComponent(prop.naver_complex_no)}`;
+      }
+      const q = `${prop.umd_nm || ""} ${prop.name} 아파트 매물 실거래가`.trim();
+      return `https://m.search.naver.com/search.naver?query=${encodeURIComponent(q)}`;
+    }
+
+    function loadAskingLocal() {
+      try {
+        const raw = localStorage.getItem(ASKING_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveAskingLocal() {
+      try {
+        localStorage.setItem(ASKING_KEY, JSON.stringify(askingPrices));
+      } catch (_) {}
+    }
+
+    function effectivePrice10k(prop) {
+      const askEok = askingPrices[prop.id];
+      if (priceBasis === "asking" && typeof askEok === "number" && askEok > 0) {
+        return askEok * 10000;
+      }
+      return prop.median_3m_price_10k || 0;
+    }
 
     function fmtEok(manwon, signed = false) {
       if (manwon == null || Number.isNaN(manwon)) return "-";
@@ -887,6 +968,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       } catch (_) {}
       applyBudgetInputs(loadBudgetLocal());
+      askingPrices = loadAskingLocal();
+      document.getElementById("baseNaverLink").href = buildNaverUrl(baseProp);
+      if (askingPrices[baseProp.id] > 0) {
+        document.getElementById("baseAskingInput").value = askingPrices[baseProp.id];
+      }
 
       // Hide install button if already running as installed standalone PWA
       const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -906,7 +992,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const income10k = parseFloat(document.getElementById("slIncome").value) * 10000;
       const ratePct = parseFloat(document.getElementById("slRate").value);
       const ltvPct = parseFloat(document.getElementById("slLtv").value);
-      const baseMedian = baseProp.median_3m_price_10k || 0;
+      const baseMedian = effectivePrice10k(baseProp);
 
       const homeEquity = Math.max(0, baseMedian - mortgage10k);
       const ownCapital = homeEquity + cash10k;
@@ -956,9 +1042,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         `;
       }).join("");
 
+      const baseAsk = askingPrices[baseProp.id];
+      const baseReal = baseProp.median_3m_price_10k || 0;
+      const baseDiffEl = document.getElementById("baseAskingDiff");
+      if (typeof baseAsk === "number" && baseAsk > 0 && baseReal > 0) {
+        const pct = ((baseAsk * 10000 - baseReal) / baseReal) * 100;
+        baseDiffEl.style.display = "inline-block";
+        baseDiffEl.textContent = `실거래 대비 ${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+      } else {
+        baseDiffEl.style.display = "none";
+      }
+      document.getElementById("ladderSub").textContent =
+        `내 집 ${fmtEokDec(s.baseMedian)} (${priceBasis === "asking" && baseAsk > 0 ? "호가" : "실거래"} 기준)`;
+
       const maxScale = Math.max(
         s.maxPrice * 1.05,
-        ...watchProps.map(p => (p.median_3m_price_10k || 0) * (1 + s.txRate) * 1.04),
+        ...watchProps.map(p => effectivePrice10k(p) * (1 + s.txRate) * 1.04),
         230000
       );
 
@@ -966,7 +1065,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       let minGapProp = null;
 
       document.getElementById("ladderList").innerHTML = watchProps.map(p => {
-        const med = p.median_3m_price_10k || 0;
+        const realMed = p.median_3m_price_10k || 0;
+        const askEok = askingPrices[p.id];
+        const hasAsk = typeof askEok === "number" && askEok > 0;
+        const med = effectivePrice10k(p);
+        const usingAsk = priceBasis === "asking" && hasAsk;
         const rawGap = med - s.baseMedian;
         const txCost = med * s.txRate;
         const totalGap = rawGap + txCost;
@@ -993,6 +1096,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const gapPct = Math.max(0, rawGap / maxScale) * 100;
         const txPct = (txCost / maxScale) * 100;
         const markPct = Math.min(99, (s.maxPrice * (1 + s.txRate) / maxScale) * 100);
+        const diffPct = hasAsk && realMed > 0 ? ((askEok * 10000 - realMed) / realMed) * 100 : null;
+        const diffBadge = diffPct !== null
+          ? `<span class="asking-diff">실거래 대비 ${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%</span>`
+          : "";
 
         return `
           <article class="ladder-card">
@@ -1000,7 +1107,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div>
                 <div class="tier-chip">${p.tier}</div>
                 <div class="apt-title">${p.name} <span class="apt-sub">${p.target_area_sqm}㎡</span></div>
-                <div class="apt-sub">3개월 중간값 ${fmtEok(med)}</div>
+                <div class="apt-sub">${usingAsk ? `입력 호가 ${fmtEok(med)} (실거래 ${fmtEokDec(realMed)})` : `3개월 실거래 중간값 ${fmtEok(realMed)}`}</div>
               </div>
               <span class="status-badge ${bCls}">${bTxt}</span>
             </div>
@@ -1015,10 +1122,42 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div><span>부대비 포함</span><strong>${fmtEokDec(totalGap, true)}</strong></div>
               <div><span>예상 월원리금</span><strong>월 ${Math.round(pmt).toLocaleString()}만</strong></div>
             </div>
+            <div class="asking-row">
+              <a class="naver-link" href="${buildNaverUrl(p)}" target="_blank" rel="noopener noreferrer">네이버 매물 ↗</a>
+              <div class="asking-input-wrap">
+                <span>최저 호가</span>
+                <input class="asking-input watch-asking-input" data-pid="${p.id}" type="number" inputmode="decimal" step="0.1" min="1" max="100" placeholder="억 입력" value="${hasAsk ? askEok : ""}" />
+                <span>억</span>
+                ${diffBadge}
+              </div>
+            </div>
             <div class="study-note">💡 ${p.study_note || ""}</div>
           </article>
         `;
       }).join("");
+
+      document.querySelectorAll(".watch-asking-input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const pid = inp.getAttribute("data-pid");
+          const val = parseFloat(inp.value);
+          if (Number.isFinite(val) && val > 0) {
+            askingPrices[pid] = val;
+            if (priceBasis !== "asking") {
+              priceBasis = "asking";
+              document.getElementById("basisAsking").classList.add("active");
+              document.getElementById("basisReal").classList.remove("active");
+            }
+            saveAskingLocal();
+            renderAllBudgetViews();
+            showToast("호가를 반영했습니다 (내 기기 저장)");
+          } else {
+            delete askingPrices[pid];
+            saveAskingLocal();
+            renderAllBudgetViews();
+            showToast("호가를 삭제하고 실거래가로 복원했습니다");
+          }
+        });
+      });
 
       const notables = SUMMARY.notable_trades || [];
       const bargainCnt = notables.filter(n => n.tags.includes("급매")).length;
@@ -1026,8 +1165,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       document.getElementById("kpiGrid").innerHTML = `
         <div class="kpi-card">
-          <div class="kpi-label">내 아파트 (${baseProp.target_area_sqm}㎡)</div>
-          <div class="kpi-value">${fmtEokDec(baseProp.median_3m_price_10k)}</div>
+          <div class="kpi-label">내 아파트 (${baseProp.target_area_sqm}㎡ · ${priceBasis === "asking" && baseAsk > 0 ? "호가" : "실거래"})</div>
+          <div class="kpi-value">${fmtEokDec(s.baseMedian)}</div>
           <div class="kpi-sub">전세가율 ${baseProp.jeonse_ratio_pct ?? "-"}%</div>
         </div>
         <div class="kpi-card">
@@ -1184,7 +1323,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <strong style="font-size:14px;">${p.name}</strong>
                 <span style="font-size:11.5px; color:var(--muted);"> ${p.target_area_sqm}㎡</span>
               </div>
-              <span style="font-size:12px; color:var(--muted);">${isOpen ? "▲" : "▼"}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <a class="naver-link prop-naver-link" href="${buildNaverUrl(p)}" target="_blank" rel="noopener noreferrer" style="padding:3px 7px; font-size:10.5px;">네이버 ↗</a>
+                <span style="font-size:12px; color:var(--muted);">${isOpen ? "▲" : "▼"}</span>
+              </div>
             </div>
             <div class="prop-metrics">
               <div><span>3M 중간값</span><strong>${fmtEokDec(p.median_3m_price_10k)}</strong></div>
@@ -1196,6 +1338,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           </div>
         `;
       }).join("");
+
+      document.querySelectorAll(".prop-naver-link").forEach(a => {
+        a.addEventListener("click", e => e.stopPropagation());
+      });
 
       document.querySelectorAll(".prop-card").forEach(card => {
         card.addEventListener("click", () => {
@@ -1269,6 +1415,38 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       applyBudgetInputs(DEFAULTS);
       renderAllBudgetViews();
       showToast("기본값으로 초기화했습니다");
+    });
+
+    document.getElementById("basisReal").addEventListener("click", () => {
+      priceBasis = "real";
+      document.getElementById("basisReal").classList.add("active");
+      document.getElementById("basisAsking").classList.remove("active");
+      renderAllBudgetViews();
+    });
+    document.getElementById("basisAsking").addEventListener("click", () => {
+      priceBasis = "asking";
+      document.getElementById("basisAsking").classList.add("active");
+      document.getElementById("basisReal").classList.remove("active");
+      renderAllBudgetViews();
+    });
+    document.getElementById("baseAskingInput").addEventListener("change", e => {
+      const val = parseFloat(e.target.value);
+      if (Number.isFinite(val) && val > 0) {
+        askingPrices[baseProp.id] = val;
+        if (priceBasis !== "asking") {
+          priceBasis = "asking";
+          document.getElementById("basisAsking").classList.add("active");
+          document.getElementById("basisReal").classList.remove("active");
+        }
+        saveAskingLocal();
+        renderAllBudgetViews();
+        showToast("내 집 호가를 반영했습니다");
+      } else {
+        delete askingPrices[baseProp.id];
+        saveAskingLocal();
+        renderAllBudgetViews();
+        showToast("내 집 호가를 실거래가로 복원했습니다");
+      }
     });
 
     document.getElementById("modePrice").addEventListener("click", () => {
