@@ -107,16 +107,20 @@ def norm_name(text: str) -> str:
     return re.sub(r"[\s\-_()\[\]·.,]+", "", text or "").lower()
 
 
-def matches_prop(apt: str, umd: str, area: float, prop: Dict[str, Any], tol: float) -> bool:
-    t_area = float(prop.get("area") or 0)
-    if t_area > 0 and abs(area - t_area) > tol:
-        return False
+def matches_complex(apt: str, umd: str, prop: Dict[str, Any]) -> bool:
     t_umd = norm_name(prop.get("umd_nm", ""))
     if t_umd and umd and t_umd not in norm_name(umd) and norm_name(umd) not in t_umd:
         return False
     n_apt = norm_name(apt)
     cands = [str(prop.get("apt_name", "")), str(prop.get("name", ""))] + [str(k) for k in prop.get("match_keywords", [])]
     return bool(n_apt) and any((nc := norm_name(c)) and (nc in n_apt or n_apt in nc) for c in cands)
+
+
+def matches_prop(apt: str, umd: str, area: float, prop: Dict[str, Any], tol: float) -> bool:
+    t_area = float(prop.get("area") or 0)
+    if t_area > 0 and abs(area - t_area) > tol:
+        return False
+    return matches_complex(apt, umd, prop)
 
 
 def recent_yms(as_of: date, months: int) -> List[str]:
@@ -331,11 +335,14 @@ def collect_resilient(cfg: Dict[str, Any], force_mock: bool = False, force_refre
     out: Dict[str, Any] = {}
     for prop in props:
         pid, lawd = prop["id"], str(prop["lawd_cd"])
+        t_area = float(prop.get("area") or 0)
         mt = [r for ym in yms for r in t_map.get((lawd, ym), []) if matches_prop(r["apt_name"], r["umd_nm"], r["area_sqm"], prop, tol)]
+        ms = [r for ym in yms for r in t_map.get((lawd, ym), []) if matches_complex(r["apt_name"], r["umd_nm"], prop) and t_area > 0 and abs(r["area_sqm"] - t_area) > tol]
         mj = [r for ym in yms for r in r_map.get((lawd, ym), []) if matches_prop(r["apt_name"], r["umd_nm"], r["area_sqm"], prop, tol)]
         mt.sort(key=lambda r: (r["deal_date"], r["price_krw_10k"]))
+        ms.sort(key=lambda r: (r["deal_date"], r["price_krw_10k"]))
         mj.sort(key=lambda r: (r["deal_date"], r["deposit_krw_10k"]))
-        out[pid] = {"config": prop, "trades": mt, "jeonse": mj}
+        out[pid] = {"config": prop, "trades": mt, "sibling_trades": ms, "jeonse": mj}
     payload = {"metadata": {"source": "molit_api", "status": "live" if fails == 0 else "partial", "fetched_at": datetime.now().isoformat(timespec="seconds"), "as_of_date": as_of.isoformat(), "months_fetched": yms, "diagnostics": diags}, "properties": out}
     atomic_write_json(LATEST_TRADES_PATH, payload)
     return payload

@@ -8,7 +8,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from statistics import median
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from common import (
     LATEST_TRADES_PATH,
@@ -202,6 +202,94 @@ def _analyze_property(
                 }
             )
 
+    # Same-complex sibling-area signal (detects stale target area, smaller-area price inversion & trend estimate)
+    sibling_trades = sorted(
+        prop_entry.get("sibling_trades", []),
+        key=lambda r: (r["deal_date"], r["price_krw_10k"]),
+    )
+    days_since_latest: Optional[int] = None
+    is_stale = False
+    if latest_trade:
+        days_since_latest = (as_of - parse_iso_date(latest_trade["deal_date"])).days
+        is_stale = days_since_latest >= 60
+
+    sibling_signal: Dict[str, Any] = {
+        "days_since_latest_trade": days_since_latest,
+        "is_stale": is_stale,
+        "newer_areas": [],
+        "smaller_area_inversion": False,
+        "inversion_note": "",
+        "estimated_price_10k": None,
+        "sibling_growth_pct": None,
+        "estimation_basis": "",
+    }
+    if latest_trade and sibling_trades and median_3m_price:
+        target_area_num = float(cfg.get("area") or ref_area)
+        latest_dt = parse_iso_date(latest_trade["deal_date"])
+        by_bucket_all: Dict[int, List[Dict[str, Any]]] = defaultdict(list)
+        by_bucket_newer: Dict[int, List[Dict[str, Any]]] = defaultdict(list)
+        for st_rec in sibling_trades:
+            bkt = int(round(float(st_rec["area_sqm"])))
+            by_bucket_all[bkt].append(st_rec)
+            if parse_iso_date(st_rec["deal_date"]) > latest_dt:
+                by_bucket_newer[bkt].append(st_rec)
+
+        newer_areas_list: List[Dict[str, Any]] = []
+        best_est_candidate: Optional[Tuple[int, float, float, float, float]] = None
+        for bkt, newer_list in sorted(by_bucket_newer.items()):
+            avg_area = round(sum(float(x["area_sqm"]) for x in newer_list) / len(newer_list), 1)
+            relation = "작은 평수" if avg_area < target_area_num else "큰 평수"
+            rec_90 = [x for x in newer_list if parse_iso_date(x["deal_date"]) >= window_cutoff]
+            recent_slice = rec_90 if rec_90 else newer_list[-3:]
+            recent_med = round(float(median(x["price_krw_10k"] for x in recent_slice)), 1)
+            max_newer = max(x["price_krw_10k"] for x in newer_list)
+            last_sib = newer_list[-1]
+
+            # Check growth vs baseline around target's latest trade date (±60 days)
+            all_bkt = by_bucket_all[bkt]
+            base_window = [
+                x for x in all_bkt
+                if abs((parse_iso_date(x["deal_date"]) - latest_dt).days) <= 60
+            ]
+            growth_pct: Optional[float] = None
+            if len(base_window) >= 2 and len(recent_slice) >= 2:
+                base_med_sib = float(median(x["price_krw_10k"] for x in base_window))
+                if base_med_sib > 0:
+                    growth_pct = round(((recent_med - base_med_sib) / base_med_sib) * 100.0, 1)
+                    if is_stale and (best_est_candidate is None or len(all_bkt) > best_est_candidate[0]):
+                        best_est_candidate = (len(all_bkt), avg_area, base_med_sib, recent_med, growth_pct)
+
+            newer_areas_list.append(
+                {
+                    "area_sqm": avg_area,
+                    "relation": relation,
+                    "newer_count": len(newer_list),
+                    "latest_deal_date": last_sib["deal_date"],
+                    "latest_price_10k": last_sib["price_krw_10k"],
+                    "latest_floor": last_sib.get("floor"),
+                    "recent_median_10k": recent_med,
+                    "max_newer_price_10k": max_newer,
+                    "growth_since_target_pct": growth_pct,
+                }
+            )
+
+            if relation == "작은 평수" and max_newer >= median_3m_price * 0.96:
+                sibling_signal["smaller_area_inversion"] = True
+                sibling_signal["inversion_note"] = (
+                    f"작은 평수({avg_area}㎡) 최근 최고 {max_newer/10000:.2f}억(3M중간 {recent_med/10000:.2f}억)이 "
+                    f"타깃({target_area_num:.0f}㎡) 과거 실거래({median_3m_price/10000:.2f}억, {latest_trade['deal_date'][5:]})에 근접/추월"
+                )
+
+        sibling_signal["newer_areas"] = newer_areas_list
+        if best_est_candidate is not None:
+            _, b_area, b_base, b_rec, b_growth = best_est_candidate
+            est_val = int(round((median_3m_price * (b_rec / b_base)) / 100.0)) * 100
+            sibling_signal["estimated_price_10k"] = est_val
+            sibling_signal["sibling_growth_pct"] = b_growth
+            sibling_signal["estimation_basis"] = (
+                f"같은 단지 {b_area}㎡ 추세({latest_trade['deal_date'][5:7]}월 {b_base/10000:.2f}억→최근 {b_rec/10000:.2f}억, {b_growth:+.1f}%) 반영 추정"
+            )
+
     return {
         "id": cfg["id"],
         "role": cfg.get("role", "watch"),
@@ -223,6 +311,7 @@ def _analyze_property(
         "peak_12m_trade": peak_trade,
         "drawdown_from_peak_pct": drawdown_from_peak_pct,
         "price_per_pyeong_exclu_10k": price_per_pyeong_10k,
+        "sibling_signal": sibling_signal,
         "median_3m_jeonse_10k": median_3m_jeonse,
         "jeonse_ratio_pct": jeonse_ratio_pct,
         "monthly_trend": monthly_trend,

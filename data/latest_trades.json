@@ -2,7 +2,7 @@
   "metadata": {
     "source": "molit_api",
     "status": "live",
-    "fetched_at": "2026-12-08T18:58:08",
+    "fetched_at": "2026-12-08T19:15:23",
     "as_of_date": "2026-12-08",
     "months_fetched": [
       "202601",
@@ -84,6 +84,440 @@
           "umd_nm": "신도림동",
           "lawd_cd": "11530",
           "price_krw_10k": 139800
+        }
+      ],
+      "sibling_trades": [
+        {
+          "deal_date": "2026-01-24",
+          "area_sqm": 59.93,
+          "floor": 1,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 96000
+        },
+        {
+          "deal_date": "2026-01-30",
+          "area_sqm": 134.99,
+          "floor": 11,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 151000
+        },
+        {
+          "deal_date": "2026-01-31",
+          "area_sqm": 59.88,
+          "floor": 11,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 119500
+        },
+        {
+          "deal_date": "2026-02-02",
+          "area_sqm": 59.88,
+          "floor": 25,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 122000
+        },
+        {
+          "deal_date": "2026-02-02",
+          "area_sqm": 59.88,
+          "floor": 17,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 123000
+        },
+        {
+          "deal_date": "2026-02-09",
+          "area_sqm": 134.99,
+          "floor": 27,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 153000
+        },
+        {
+          "deal_date": "2026-02-11",
+          "area_sqm": 59.88,
+          "floor": 5,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 120000
+        },
+        {
+          "deal_date": "2026-02-19",
+          "area_sqm": 59.88,
+          "floor": 1,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 115000
+        },
+        {
+          "deal_date": "2026-02-19",
+          "area_sqm": 59.9,
+          "floor": 27,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 125000
+        },
+        {
+          "deal_date": "2026-03-13",
+          "area_sqm": 59.88,
+          "floor": 10,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 124000
+        },
+        {
+          "deal_date": "2026-03-28",
+          "area_sqm": 59.9,
+          "floor": 5,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 132000
+        },
+        {
+          "deal_date": "2026-04-01",
+          "area_sqm": 59.82,
+          "floor": 9,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 120000
+        },
+        {
+          "deal_date": "2026-04-01",
+          "area_sqm": 134.99,
+          "floor": 3,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 155000
+        },
+        {
+          "deal_date": "2026-04-03",
+          "area_sqm": 59.88,
+          "floor": 3,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 126400
+        },
+        {
+          "deal_date": "2026-04-09",
+          "area_sqm": 101.48,
+          "floor": 12,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 141000
+        },
+        {
+          "deal_date": "2026-04-11",
+          "area_sqm": 134.99,
+          "floor": 23,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 158000
+        },
+        {
+          "deal_date": "2026-04-30",
+          "area_sqm": 59.82,
+          "floor": 11,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 120000
+        },
+        {
+          "deal_date": "2026-04-30",
+          "area_sqm": 59.9,
+          "floor": 3,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 129000
+        },
+        {
+          "deal_date": "2026-05-01",
+          "area_sqm": 59.9,
+          "floor": 5,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 118500
+        },
+        {
+          "deal_date": "2026-05-07",
+          "area_sqm": 59.88,
+          "floor": 21,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 126950
+        },
+        {
+          "deal_date": "2026-05-12",
+          "area_sqm": 59.88,
+          "floor": 25,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 120000
+        },
+        {
+          "deal_date": "2026-05-21",
+          "area_sqm": 59.9,
+          "floor": 18,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 128900
+        },
+        {
+          "deal_date": "2026-05-22",
+          "area_sqm": 59.9,
+          "floor": 14,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 131800
+        },
+        {
+          "deal_date": "2026-05-23",
+          "area_sqm": 59.9,
+          "floor": 2,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 122500
+        },
+        {
+          "deal_date": "2026-05-26",
+          "area_sqm": 134.99,
+          "floor": 12,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 106000
+        },
+        {
+          "deal_date": "2026-05-30",
+          "area_sqm": 59.9,
+          "floor": 24,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 131500
+        },
+        {
+          "deal_date": "2026-06-12",
+          "area_sqm": 59.88,
+          "floor": 21,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 129500
+        },
+        {
+          "deal_date": "2026-06-12",
+          "area_sqm": 59.9,
+          "floor": 14,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 131000
+        },
+        {
+          "deal_date": "2026-06-13",
+          "area_sqm": 59.88,
+          "floor": 9,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 124000
+        },
+        {
+          "deal_date": "2026-06-13",
+          "area_sqm": 59.88,
+          "floor": 16,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 125000
+        },
+        {
+          "deal_date": "2026-06-15",
+          "area_sqm": 59.9,
+          "floor": 15,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 133700
+        },
+        {
+          "deal_date": "2026-07-02",
+          "area_sqm": 59.9,
+          "floor": 6,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 130000
+        },
+        {
+          "deal_date": "2026-07-03",
+          "area_sqm": 59.88,
+          "floor": 3,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 126000
+        },
+        {
+          "deal_date": "2026-07-06",
+          "area_sqm": 59.9,
+          "floor": 16,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 132000
+        },
+        {
+          "deal_date": "2026-07-07",
+          "area_sqm": 59.9,
+          "floor": 1,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 85000
+        },
+        {
+          "deal_date": "2026-07-11",
+          "area_sqm": 59.88,
+          "floor": 15,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 128500
+        },
+        {
+          "deal_date": "2026-07-12",
+          "area_sqm": 59.88,
+          "floor": 26,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 126500
+        },
+        {
+          "deal_date": "2026-07-25",
+          "area_sqm": 59.9,
+          "floor": 20,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 135500
+        },
+        {
+          "deal_date": "2026-07-29",
+          "area_sqm": 59.9,
+          "floor": 8,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 138000
+        },
+        {
+          "deal_date": "2026-08-14",
+          "area_sqm": 134.99,
+          "floor": 21,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 167500
+        },
+        {
+          "deal_date": "2026-09-12",
+          "area_sqm": 59.88,
+          "floor": 24,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 137800
+        },
+        {
+          "deal_date": "2026-09-14",
+          "area_sqm": 134.99,
+          "floor": 11,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 168000
+        },
+        {
+          "deal_date": "2026-09-21",
+          "area_sqm": 59.88,
+          "floor": 4,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 135000
+        },
+        {
+          "deal_date": "2026-09-23",
+          "area_sqm": 59.88,
+          "floor": 11,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 97000
+        },
+        {
+          "deal_date": "2026-10-10",
+          "area_sqm": 59.9,
+          "floor": 26,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 142000
+        },
+        {
+          "deal_date": "2026-10-15",
+          "area_sqm": 59.82,
+          "floor": 16,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 128500
+        },
+        {
+          "deal_date": "2026-10-21",
+          "area_sqm": 59.88,
+          "floor": 11,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 138000
+        },
+        {
+          "deal_date": "2026-11-16",
+          "area_sqm": 59.9,
+          "floor": 6,
+          "apt_name": "대림1",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 135000
         }
       ],
       "jeonse": [
@@ -258,6 +692,62 @@
           "umd_nm": "도림동",
           "lawd_cd": "11560",
           "price_krw_10k": 164000
+        }
+      ],
+      "sibling_trades": [
+        {
+          "deal_date": "2026-02-20",
+          "area_sqm": 120.04,
+          "floor": 11,
+          "apt_name": "영등포아트자이",
+          "umd_nm": "도림동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 174500
+        },
+        {
+          "deal_date": "2026-02-25",
+          "area_sqm": 143.59,
+          "floor": 29,
+          "apt_name": "영등포아트자이",
+          "umd_nm": "도림동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 177000
+        },
+        {
+          "deal_date": "2026-03-31",
+          "area_sqm": 60.0,
+          "floor": 13,
+          "apt_name": "영등포아트자이",
+          "umd_nm": "도림동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 149500
+        },
+        {
+          "deal_date": "2026-04-29",
+          "area_sqm": 143.59,
+          "floor": 13,
+          "apt_name": "영등포아트자이",
+          "umd_nm": "도림동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 185000
+        },
+        {
+          "deal_date": "2026-05-29",
+          "area_sqm": 120.04,
+          "floor": 20,
+          "apt_name": "영등포아트자이",
+          "umd_nm": "도림동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 165000
+        },
+        {
+          "deal_date": "2026-11-25",
+          "area_sqm": 143.59,
+          "floor": 11,
+          "apt_name": "영등포아트자이",
+          "umd_nm": "도림동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 178000
         }
       ],
       "jeonse": [
@@ -634,6 +1124,125 @@
           "price_krw_10k": 189000
         }
       ],
+      "sibling_trades": [
+        {
+          "deal_date": "2026-01-26",
+          "area_sqm": 117.74,
+          "floor": 21,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 200000
+        },
+        {
+          "deal_date": "2026-01-30",
+          "area_sqm": 152.07,
+          "floor": 7,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 191000
+        },
+        {
+          "deal_date": "2026-02-12",
+          "area_sqm": 118.04,
+          "floor": 22,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 200000
+        },
+        {
+          "deal_date": "2026-02-24",
+          "area_sqm": 117.74,
+          "floor": 23,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 210000
+        },
+        {
+          "deal_date": "2026-03-24",
+          "area_sqm": 117.74,
+          "floor": 5,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 180000
+        },
+        {
+          "deal_date": "2026-03-25",
+          "area_sqm": 117.74,
+          "floor": 15,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 207000
+        },
+        {
+          "deal_date": "2026-04-27",
+          "area_sqm": 117.74,
+          "floor": 19,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 195000
+        },
+        {
+          "deal_date": "2026-04-28",
+          "area_sqm": 117.74,
+          "floor": 8,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 205000
+        },
+        {
+          "deal_date": "2026-05-18",
+          "area_sqm": 140.74,
+          "floor": 1,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 170000
+        },
+        {
+          "deal_date": "2026-05-29",
+          "area_sqm": 117.74,
+          "floor": 19,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 190000
+        },
+        {
+          "deal_date": "2026-06-24",
+          "area_sqm": 117.74,
+          "floor": 3,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 192000
+        },
+        {
+          "deal_date": "2026-07-19",
+          "area_sqm": 117.74,
+          "floor": 11,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 220000
+        },
+        {
+          "deal_date": "2026-08-21",
+          "area_sqm": 152.07,
+          "floor": 9,
+          "apt_name": "대림e-편한세상4",
+          "umd_nm": "신도림동",
+          "lawd_cd": "11530",
+          "price_krw_10k": 235000
+        }
+      ],
       "jeonse": [
         {
           "deal_date": "2026-01-31",
@@ -951,6 +1560,116 @@
           "umd_nm": "신길동",
           "lawd_cd": "11560",
           "price_krw_10k": 196500
+        }
+      ],
+      "sibling_trades": [
+        {
+          "deal_date": "2026-01-24",
+          "area_sqm": 118.03,
+          "floor": 19,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 202500
+        },
+        {
+          "deal_date": "2026-01-31",
+          "area_sqm": 59.95,
+          "floor": 14,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 168300
+        },
+        {
+          "deal_date": "2026-03-31",
+          "area_sqm": 59.95,
+          "floor": 21,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 164500
+        },
+        {
+          "deal_date": "2026-04-06",
+          "area_sqm": 59.95,
+          "floor": 9,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 167000
+        },
+        {
+          "deal_date": "2026-04-27",
+          "area_sqm": 118.03,
+          "floor": 22,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 211000
+        },
+        {
+          "deal_date": "2026-04-28",
+          "area_sqm": 49.97,
+          "floor": 8,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 125000
+        },
+        {
+          "deal_date": "2026-05-08",
+          "area_sqm": 59.95,
+          "floor": 9,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 170000
+        },
+        {
+          "deal_date": "2026-05-23",
+          "area_sqm": 118.03,
+          "floor": 26,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 195000
+        },
+        {
+          "deal_date": "2026-07-03",
+          "area_sqm": 118.03,
+          "floor": 23,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 208000
+        },
+        {
+          "deal_date": "2026-10-27",
+          "area_sqm": 118.39,
+          "floor": 13,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 208000
+        },
+        {
+          "deal_date": "2026-11-20",
+          "area_sqm": 118.03,
+          "floor": 13,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 220000
+        },
+        {
+          "deal_date": "2026-11-25",
+          "area_sqm": 49.97,
+          "floor": 10,
+          "apt_name": "래미안에스티움",
+          "umd_nm": "신길동",
+          "lawd_cd": "11560",
+          "price_krw_10k": 134000
         }
       ],
       "jeonse": [
@@ -1467,6 +2186,269 @@
           "umd_nm": "아현동",
           "lawd_cd": "11440",
           "price_krw_10k": 205000
+        }
+      ],
+      "sibling_trades": [
+        {
+          "deal_date": "2026-02-11",
+          "area_sqm": 84.39,
+          "floor": 8,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 257000
+        },
+        {
+          "deal_date": "2026-03-20",
+          "area_sqm": 84.6,
+          "floor": 6,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 235000
+        },
+        {
+          "deal_date": "2026-04-03",
+          "area_sqm": 84.6,
+          "floor": 13,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 248000
+        },
+        {
+          "deal_date": "2026-04-03",
+          "area_sqm": 84.39,
+          "floor": 10,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 248000
+        },
+        {
+          "deal_date": "2026-04-09",
+          "area_sqm": 84.6,
+          "floor": 25,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 240000
+        },
+        {
+          "deal_date": "2026-04-11",
+          "area_sqm": 84.89,
+          "floor": 13,
+          "apt_name": "마포래미안푸르지오3단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 229000
+        },
+        {
+          "deal_date": "2026-04-11",
+          "area_sqm": 84.89,
+          "floor": 5,
+          "apt_name": "마포래미안푸르지오1단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 238500
+        },
+        {
+          "deal_date": "2026-04-14",
+          "area_sqm": 84.6,
+          "floor": 17,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 248000
+        },
+        {
+          "deal_date": "2026-04-15",
+          "area_sqm": 84.89,
+          "floor": 23,
+          "apt_name": "마포래미안푸르지오1단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 247000
+        },
+        {
+          "deal_date": "2026-04-22",
+          "area_sqm": 84.6,
+          "floor": 17,
+          "apt_name": "마포래미안푸르지오3단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 234500
+        },
+        {
+          "deal_date": "2026-04-24",
+          "area_sqm": 84.6,
+          "floor": 23,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 235000
+        },
+        {
+          "deal_date": "2026-04-24",
+          "area_sqm": 84.6,
+          "floor": 6,
+          "apt_name": "마포래미안푸르지오1단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 240000
+        },
+        {
+          "deal_date": "2026-04-26",
+          "area_sqm": 84.6,
+          "floor": 7,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 249500
+        },
+        {
+          "deal_date": "2026-05-08",
+          "area_sqm": 84.6,
+          "floor": 13,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 245000
+        },
+        {
+          "deal_date": "2026-05-14",
+          "area_sqm": 84.6,
+          "floor": 12,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 254000
+        },
+        {
+          "deal_date": "2026-05-16",
+          "area_sqm": 84.89,
+          "floor": 22,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 250000
+        },
+        {
+          "deal_date": "2026-05-25",
+          "area_sqm": 84.89,
+          "floor": 21,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 250000
+        },
+        {
+          "deal_date": "2026-05-27",
+          "area_sqm": 84.39,
+          "floor": 25,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 250000
+        },
+        {
+          "deal_date": "2026-06-01",
+          "area_sqm": 84.6,
+          "floor": 13,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 243000
+        },
+        {
+          "deal_date": "2026-06-05",
+          "area_sqm": 84.6,
+          "floor": 21,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 265000
+        },
+        {
+          "deal_date": "2026-06-11",
+          "area_sqm": 114.59,
+          "floor": 14,
+          "apt_name": "마포래미안푸르지오3단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 265000
+        },
+        {
+          "deal_date": "2026-06-19",
+          "area_sqm": 84.89,
+          "floor": 19,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 250000
+        },
+        {
+          "deal_date": "2026-06-20",
+          "area_sqm": 84.6,
+          "floor": 18,
+          "apt_name": "마포래미안푸르지오4단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 250000
+        },
+        {
+          "deal_date": "2026-07-14",
+          "area_sqm": 84.89,
+          "floor": 4,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 247000
+        },
+        {
+          "deal_date": "2026-07-18",
+          "area_sqm": 114.28,
+          "floor": 21,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 308000
+        },
+        {
+          "deal_date": "2026-08-07",
+          "area_sqm": 84.39,
+          "floor": 12,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 261000
+        },
+        {
+          "deal_date": "2026-09-04",
+          "area_sqm": 84.89,
+          "floor": 6,
+          "apt_name": "마포래미안푸르지오1단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 252000
+        },
+        {
+          "deal_date": "2026-09-29",
+          "area_sqm": 84.6,
+          "floor": 20,
+          "apt_name": "마포래미안푸르지오2단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 266500
+        },
+        {
+          "deal_date": "2026-11-10",
+          "area_sqm": 84.89,
+          "floor": 15,
+          "apt_name": "마포래미안푸르지오3단지",
+          "umd_nm": "아현동",
+          "lawd_cd": "11440",
+          "price_krw_10k": 250000
         }
       ],
       "jeonse": [
@@ -2666,6 +3648,125 @@
           "umd_nm": "신정동",
           "lawd_cd": "11470",
           "price_krw_10k": 218000
+        }
+      ],
+      "sibling_trades": [
+        {
+          "deal_date": "2026-03-28",
+          "area_sqm": 59.95,
+          "floor": 18,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 180000
+        },
+        {
+          "deal_date": "2026-04-05",
+          "area_sqm": 59.95,
+          "floor": 13,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 167000
+        },
+        {
+          "deal_date": "2026-04-11",
+          "area_sqm": 59.95,
+          "floor": 9,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 175000
+        },
+        {
+          "deal_date": "2026-05-02",
+          "area_sqm": 113.68,
+          "floor": 3,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 229000
+        },
+        {
+          "deal_date": "2026-06-13",
+          "area_sqm": 100.84,
+          "floor": 10,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 225000
+        },
+        {
+          "deal_date": "2026-06-24",
+          "area_sqm": 59.95,
+          "floor": 19,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 183000
+        },
+        {
+          "deal_date": "2026-06-26",
+          "area_sqm": 59.95,
+          "floor": 8,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 176000
+        },
+        {
+          "deal_date": "2026-07-08",
+          "area_sqm": 155.77,
+          "floor": 22,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 298000
+        },
+        {
+          "deal_date": "2026-07-10",
+          "area_sqm": 59.95,
+          "floor": 12,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 185000
+        },
+        {
+          "deal_date": "2026-07-15",
+          "area_sqm": 113.68,
+          "floor": 11,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 241000
+        },
+        {
+          "deal_date": "2026-08-29",
+          "area_sqm": 59.95,
+          "floor": 18,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 186000
+        },
+        {
+          "deal_date": "2026-09-06",
+          "area_sqm": 113.62,
+          "floor": 20,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 243500
+        },
+        {
+          "deal_date": "2026-09-12",
+          "area_sqm": 59.95,
+          "floor": 13,
+          "apt_name": "목동힐스테이트",
+          "umd_nm": "신정동",
+          "lawd_cd": "11470",
+          "price_krw_10k": 190000
         }
       ],
       "jeonse": [

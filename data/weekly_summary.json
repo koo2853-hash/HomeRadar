@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-08T18:58:08",
+    "generated_at": "2026-12-08T19:15:23",
     "as_of_date": "2026-12-08",
     "iso_week": "2026-W50",
     "data_source": "molit_api",
@@ -65,6 +65,39 @@
     },
     "drawdown_from_peak_pct": -3.25,
     "price_per_pyeong_exclu_10k": 5440,
+    "sibling_signal": {
+      "days_since_latest_trade": 178,
+      "is_stale": true,
+      "newer_areas": [
+        {
+          "area_sqm": 59.9,
+          "relation": "작은 평수",
+          "newer_count": 16,
+          "latest_deal_date": "2026-11-16",
+          "latest_price_10k": 135000,
+          "latest_floor": 6,
+          "recent_median_10k": 135000.0,
+          "max_newer_price_10k": 142000,
+          "growth_since_target_pct": 4.9
+        },
+        {
+          "area_sqm": 135.0,
+          "relation": "큰 평수",
+          "newer_count": 2,
+          "latest_deal_date": "2026-09-14",
+          "latest_price_10k": 168000,
+          "latest_floor": 11,
+          "recent_median_10k": 168000.0,
+          "max_newer_price_10k": 168000,
+          "growth_since_target_pct": null
+        }
+      ],
+      "smaller_area_inversion": true,
+      "inversion_note": "작은 평수(59.9㎡) 최근 최고 14.20억(3M중간 13.50억)이 타깃(84㎡) 과거 실거래(13.98억, 06-13)에 근접/추월",
+      "estimated_price_10k": 146600,
+      "sibling_growth_pct": 4.9,
+      "estimation_basis": "같은 단지 59.9㎡ 추세(06월 12.87억→최근 13.50억, +4.9%) 반영 추정"
+    },
     "median_3m_jeonse_10k": 75000.0,
     "jeonse_ratio_pct": 53.6,
     "monthly_trend": [
@@ -142,6 +175,28 @@
       },
       "drawdown_from_peak_pct": 0.0,
       "price_per_pyeong_exclu_10k": 6396,
+      "sibling_signal": {
+        "days_since_latest_trade": 47,
+        "is_stale": false,
+        "newer_areas": [
+          {
+            "area_sqm": 143.6,
+            "relation": "큰 평수",
+            "newer_count": 1,
+            "latest_deal_date": "2026-11-25",
+            "latest_price_10k": 178000,
+            "latest_floor": 11,
+            "recent_median_10k": 178000.0,
+            "max_newer_price_10k": 178000,
+            "growth_since_target_pct": null
+          }
+        ],
+        "smaller_area_inversion": false,
+        "inversion_note": "",
+        "estimated_price_10k": null,
+        "sibling_growth_pct": null,
+        "estimation_basis": ""
+      },
       "median_3m_jeonse_10k": 77850.0,
       "jeonse_ratio_pct": 47.5,
       "monthly_trend": [
@@ -223,6 +278,28 @@
       },
       "drawdown_from_peak_pct": 0.0,
       "price_per_pyeong_exclu_10k": 7370,
+      "sibling_signal": {
+        "days_since_latest_trade": 118,
+        "is_stale": true,
+        "newer_areas": [
+          {
+            "area_sqm": 152.1,
+            "relation": "큰 평수",
+            "newer_count": 1,
+            "latest_deal_date": "2026-08-21",
+            "latest_price_10k": 235000,
+            "latest_floor": 9,
+            "recent_median_10k": 235000.0,
+            "max_newer_price_10k": 235000,
+            "growth_since_target_pct": null
+          }
+        ],
+        "smaller_area_inversion": false,
+        "inversion_note": "",
+        "estimated_price_10k": null,
+        "sibling_growth_pct": null,
+        "estimation_basis": ""
+      },
       "median_3m_jeonse_10k": 82000.0,
       "jeonse_ratio_pct": 43.4,
       "monthly_trend": [
@@ -304,6 +381,39 @@
       },
       "drawdown_from_peak_pct": -2.72,
       "price_per_pyeong_exclu_10k": 7647,
+      "sibling_signal": {
+        "days_since_latest_trade": 34,
+        "is_stale": false,
+        "newer_areas": [
+          {
+            "area_sqm": 50.0,
+            "relation": "작은 평수",
+            "newer_count": 1,
+            "latest_deal_date": "2026-11-25",
+            "latest_price_10k": 134000,
+            "latest_floor": 10,
+            "recent_median_10k": 134000.0,
+            "max_newer_price_10k": 134000,
+            "growth_since_target_pct": null
+          },
+          {
+            "area_sqm": 118.0,
+            "relation": "큰 평수",
+            "newer_count": 1,
+            "latest_deal_date": "2026-11-20",
+            "latest_price_10k": 220000,
+            "latest_floor": 13,
+            "recent_median_10k": 220000.0,
+            "max_newer_price_10k": 220000,
+            "growth_since_target_pct": null
+          }
+        ],
+        "smaller_area_inversion": false,
+        "inversion_note": "",
+        "estimated_price_10k": null,
+        "sibling_growth_pct": null,
+        "estimation_basis": ""
+      },
       "median_3m_jeonse_10k": 95625.0,
       "jeonse_ratio_pct": 48.7,
       "monthly_trend": [
@@ -385,6 +495,16 @@
       },
       "drawdown_from_peak_pct": -12.77,
       "price_per_pyeong_exclu_10k": 11470,
+      "sibling_signal": {
+        "days_since_latest_trade": 10,
+        "is_stale": false,
+        "newer_areas": [],
+        "smaller_area_inversion": false,
+        "inversion_note": "",
+        "estimated_price_10k": null,
+        "sibling_growth_pct": null,
+        "estimation_basis": ""
+      },
       "median_3m_jeonse_10k": 85000.0,
       "jeonse_ratio_pct": 40.9,
       "monthly_trend": [
@@ -466,6 +586,39 @@
       },
       "drawdown_from_peak_pct": 0.0,
       "price_per_pyeong_exclu_10k": 8364,
+      "sibling_signal": {
+        "days_since_latest_trade": 150,
+        "is_stale": true,
+        "newer_areas": [
+          {
+            "area_sqm": 60.0,
+            "relation": "작은 평수",
+            "newer_count": 2,
+            "latest_deal_date": "2026-09-12",
+            "latest_price_10k": 190000,
+            "latest_floor": 13,
+            "recent_median_10k": 190000.0,
+            "max_newer_price_10k": 190000,
+            "growth_since_target_pct": null
+          },
+          {
+            "area_sqm": 113.7,
+            "relation": "큰 평수",
+            "newer_count": 2,
+            "latest_deal_date": "2026-09-06",
+            "latest_price_10k": 243500,
+            "latest_floor": 20,
+            "recent_median_10k": 243500.0,
+            "max_newer_price_10k": 243500,
+            "growth_since_target_pct": null
+          }
+        ],
+        "smaller_area_inversion": false,
+        "inversion_note": "",
+        "estimated_price_10k": null,
+        "sibling_growth_pct": null,
+        "estimation_basis": ""
+      },
       "median_3m_jeonse_10k": 94500.0,
       "jeonse_ratio_pct": 44.0,
       "monthly_trend": [

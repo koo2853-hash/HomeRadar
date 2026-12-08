@@ -68,7 +68,7 @@ MANIFEST_JSON = {
     ],
 }
 
-SERVICE_WORKER_JS = """const CACHE_NAME = "homeradar-pwa-v1";
+SERVICE_WORKER_JS = """const CACHE_NAME = "homeradar-pwa-v2";
 const PRECACHE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -454,6 +454,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       flex-wrap: wrap; box-shadow: var(--shadow); font-size: 11.5px;
     }
+    .seg-toggle.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .sibling-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 11px; margin-top: 8px; font-size: 11px;
+    }
+    .sibling-box.warn {
+      background: var(--warning-soft); border-color: rgba(217, 119, 6, 0.28);
+    }
+    .sibling-head {
+      font-weight: 700; color: var(--text); margin-bottom: 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .sibling-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .sibling-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 7px; padding: 3px 7px; font-size: 10.5px;
+      font-variant-numeric: tabular-nums; color: var(--text);
+    }
+    .sibling-est {
+      margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--primary);
+    }
 
     .slider-block { margin-bottom: 14px; }
     .slider-row {
@@ -697,9 +719,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <input id="quickCashSlider" type="range" min="0" max="8" step="0.25" value="1.5" />
           </div>
 
-          <div class="seg-toggle" style="margin-bottom:10px;">
-            <button id="basisReal" class="active">실거래가 기준</button>
-            <button id="basisAsking">호가 반영 기준</button>
+          <div class="seg-toggle cols-3" style="margin-bottom:10px;">
+            <button id="basisReal">실거래가</button>
+            <button id="basisEst" class="active">타평형 추정</button>
+            <button id="basisAsking">호가 반영</button>
           </div>
 
           <div class="base-asking-bar">
@@ -713,6 +736,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <span id="baseAskingDiff" class="asking-diff" style="display:none;"></span>
             </div>
           </div>
+          <div id="baseSiblingBox" style="margin-bottom:10px;"></div>
 
           <div class="sec-head" style="padding: 0 2px;">
             <h2>갈아타기 3단계 사다리</h2>
@@ -802,6 +826,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const PAYLOAD = __HOMERADAR_PAYLOAD__;
     const SUMMARY = PAYLOAD.summary;
     const RECENT_TRADES = PAYLOAD.recent_trades;
+    const RECENT_SIBLING_TRADES = PAYLOAD.recent_sibling_trades || {};
     const COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
     const STORAGE_KEY = "homeradar_budget_v1";
     const ASKING_KEY = "homeradar_asking_v1";
@@ -859,10 +884,58 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function effectivePrice10k(prop) {
       const askEok = askingPrices[prop.id];
+      const est = prop.sibling_signal && prop.sibling_signal.estimated_price_10k;
       if (priceBasis === "asking" && typeof askEok === "number" && askEok > 0) {
         return askEok * 10000;
       }
+      if ((priceBasis === "estimate" || priceBasis === "asking") && typeof est === "number" && est > 0) {
+        return est;
+      }
       return prop.median_3m_price_10k || 0;
+    }
+
+    function setPriceBasis(nextBasis) {
+      priceBasis = nextBasis;
+      ["basisReal", "basisEst", "basisAsking"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const match =
+          (id === "basisReal" && nextBasis === "real") ||
+          (id === "basisEst" && nextBasis === "estimate") ||
+          (id === "basisAsking" && nextBasis === "asking");
+        el.classList.toggle("active", match);
+      });
+    }
+
+    function renderSiblingBoxHtml(prop, compact = false) {
+      const sig = prop.sibling_signal;
+      if (!sig || !sig.newer_areas || sig.newer_areas.length === 0) return "";
+      const isWarn = Boolean(sig.smaller_area_inversion || sig.is_stale);
+      const daysTxt = sig.days_since_latest_trade != null
+        ? `${prop.target_area_sqm}㎡ 마지막 거래 ${sig.days_since_latest_trade}일 전`
+        : "타깃 평형 이후 타 평형 거래";
+      const headerTxt = sig.smaller_area_inversion
+        ? `⚠️ ${daysTxt} · 작은 평수 역전`
+        : (sig.is_stale ? `📌 ${daysTxt} · 같은 단지 타 평형 참고` : `📌 이후 같은 단지 타 평형 거래`);
+      const chips = sig.newer_areas.map(a => {
+        const maxPart = a.max_newer_price_10k > a.latest_price_10k ? ` · 최고 ${fmtEokDec(a.max_newer_price_10k)}` : "";
+        const grPart = a.growth_since_target_pct != null ? ` (${a.growth_since_target_pct >= 0 ? "+" : ""}${a.growth_since_target_pct.toFixed(1)}%)` : "";
+        return `<span class="sibling-chip"><strong>${a.relation} ${a.area_sqm}㎡</strong> ${a.newer_count}건 · 최근 ${fmtEokDec(a.latest_price_10k)}${maxPart}${grPart}</span>`;
+      }).join("");
+      const estHtml = sig.estimated_price_10k
+        ? `<div class="sibling-est">✨ ${prop.target_area_sqm}㎡ 추정 현재가: ${fmtEokDec(sig.estimated_price_10k)} <span style="font-weight:500; color:var(--muted);">(${sig.estimation_basis})</span></div>`
+        : "";
+      const invHtml = !compact && sig.inversion_note
+        ? `<div style="color:var(--text); margin-bottom:4px;">${sig.inversion_note}</div>`
+        : "";
+      return `
+        <div class="sibling-box ${isWarn ? "warn" : ""}">
+          <div class="sibling-head"><span>${headerTxt}</span></div>
+          ${invHtml}
+          <div class="sibling-chips">${chips}</div>
+          ${estHtml}
+        </div>
+      `;
     }
 
     function fmtEok(manwon, signed = false) {
@@ -972,7 +1045,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById("baseNaverLink").href = buildNaverUrl(baseProp);
       if (askingPrices[baseProp.id] > 0) {
         document.getElementById("baseAskingInput").value = askingPrices[baseProp.id];
+        setPriceBasis("asking");
+      } else if (baseProp.sibling_signal && baseProp.sibling_signal.estimated_price_10k) {
+        setPriceBasis("estimate");
+      } else {
+        setPriceBasis("real");
       }
+      document.getElementById("baseSiblingBox").innerHTML = renderSiblingBoxHtml(baseProp, false);
 
       // Hide install button if already running as installed standalone PWA
       const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -1052,8 +1131,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       } else {
         baseDiffEl.style.display = "none";
       }
+      const baseHasEst = Boolean(baseProp.sibling_signal && baseProp.sibling_signal.estimated_price_10k);
+      const baseBasisLabel =
+        priceBasis === "asking" && baseAsk > 0
+          ? "호가"
+          : (priceBasis === "estimate" || priceBasis === "asking") && baseHasEst
+            ? "타평형 추정"
+            : "실거래";
       document.getElementById("ladderSub").textContent =
-        `내 집 ${fmtEokDec(s.baseMedian)} (${priceBasis === "asking" && baseAsk > 0 ? "호가" : "실거래"} 기준)`;
+        `내 집 ${fmtEokDec(s.baseMedian)} (${baseBasisLabel} 기준)`;
 
       const maxScale = Math.max(
         s.maxPrice * 1.05,
@@ -1132,6 +1218,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               </div>
             </div>
             <div class="study-note">💡 ${p.study_note || ""}</div>
+            ${renderSiblingBoxHtml(p, true)}
           </article>
         `;
       }).join("");
@@ -1143,9 +1230,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (Number.isFinite(val) && val > 0) {
             askingPrices[pid] = val;
             if (priceBasis !== "asking") {
-              priceBasis = "asking";
-              document.getElementById("basisAsking").classList.add("active");
-              document.getElementById("basisReal").classList.remove("active");
+              setPriceBasis("asking");
             }
             saveAskingLocal();
             renderAllBudgetViews();
@@ -1165,9 +1250,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       document.getElementById("kpiGrid").innerHTML = `
         <div class="kpi-card">
-          <div class="kpi-label">내 아파트 (${baseProp.target_area_sqm}㎡ · ${priceBasis === "asking" && baseAsk > 0 ? "호가" : "실거래"})</div>
+          <div class="kpi-label">내 아파트 (${baseProp.target_area_sqm}㎡ · ${baseBasisLabel})</div>
           <div class="kpi-value">${fmtEokDec(s.baseMedian)}</div>
-          <div class="kpi-sub">전세가율 ${baseProp.jeonse_ratio_pct ?? "-"}%</div>
+          <div class="kpi-sub">${baseBasisLabel !== "실거래" ? `공식 84㎡ ${fmtEokDec(baseRealMed)} · ` : ""}전세가율 ${baseProp.jeonse_ratio_pct ?? "-"}%</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">최소 1단계 갭</div>
@@ -1303,15 +1388,25 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const lt = p.latest_trade;
         const isOpen = expandedPropId === p.id;
         const trades = (RECENT_TRADES[p.id] || []).slice(-5).reverse();
+        const sibTrades = (RECENT_SIBLING_TRADES[p.id] || []).slice(-5).reverse();
         const drawer = isOpen ? `
           <div class="trade-drawer">
-            <div style="font-size:11px; color:var(--muted);">💡 ${p.study_note || ""} (최근 매매 ${p.trade_count_12m ?? trades.length}건)</div>
+            <div style="font-size:11px; color:var(--muted);">💡 ${p.study_note || ""} (타깃 ${p.target_area_sqm}㎡ 최근 매매 ${p.trade_count_12m ?? trades.length}건)</div>
             ${trades.map(t => `
               <div class="trade-row">
                 <strong>${fmtEok(t.price_krw_10k)}</strong>
                 <span style="color:var(--muted);">${t.deal_date} · ${t.floor ?? "-"}층 · ${t.area_sqm}㎡</span>
               </div>
             `).join("")}
+            ${sibTrades.length ? `
+              <div style="font-size:11px; font-weight:700; color:var(--muted); margin-top:4px;">같은 단지 타 평형 최근 실거래</div>
+              ${sibTrades.map(t => `
+                <div class="trade-row">
+                  <strong>${fmtEok(t.price_krw_10k)} <span style="font-weight:500; color:var(--primary);">(${t.area_sqm}㎡)</span></strong>
+                  <span style="color:var(--muted);">${t.deal_date} · ${t.floor ?? "-"}층</span>
+                </div>
+              `).join("")}
+            ` : ""}
           </div>
         ` : "";
 
@@ -1334,6 +1429,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div><span>평당가</span><strong>${p.price_per_pyeong_exclu_10k ? `${p.price_per_pyeong_exclu_10k.toLocaleString()}만` : "-"}</strong></div>
               <div><span>전세가율</span><strong>${p.jeonse_ratio_pct != null ? `${p.jeonse_ratio_pct.toFixed(1)}%` : "-"}</strong></div>
             </div>
+            ${renderSiblingBoxHtml(p, true)}
             ${drawer}
           </div>
         `;
@@ -1418,15 +1514,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     });
 
     document.getElementById("basisReal").addEventListener("click", () => {
-      priceBasis = "real";
-      document.getElementById("basisReal").classList.add("active");
-      document.getElementById("basisAsking").classList.remove("active");
+      setPriceBasis("real");
+      renderAllBudgetViews();
+    });
+    document.getElementById("basisEst").addEventListener("click", () => {
+      setPriceBasis("estimate");
       renderAllBudgetViews();
     });
     document.getElementById("basisAsking").addEventListener("click", () => {
-      priceBasis = "asking";
-      document.getElementById("basisAsking").classList.add("active");
-      document.getElementById("basisReal").classList.remove("active");
+      setPriceBasis("asking");
       renderAllBudgetViews();
     });
     document.getElementById("baseAskingInput").addEventListener("change", e => {
@@ -1434,9 +1530,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (Number.isFinite(val) && val > 0) {
         askingPrices[baseProp.id] = val;
         if (priceBasis !== "asking") {
-          priceBasis = "asking";
-          document.getElementById("basisAsking").classList.add("active");
-          document.getElementById("basisReal").classList.remove("active");
+          setPriceBasis("asking");
         }
         saveAskingLocal();
         renderAllBudgetViews();
@@ -1445,7 +1539,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         delete askingPrices[baseProp.id];
         saveAskingLocal();
         renderAllBudgetViews();
-        showToast("내 집 호가를 실거래가로 복원했습니다");
+        showToast("내 집 호가를 복원했습니다");
       }
     });
 
@@ -1558,14 +1652,17 @@ def build_dashboard(
 ) -> Path:
     summary: Dict[str, Any] = load_json(summary_path)
     recent_trades: Dict[str, Any] = {}
+    recent_sibling_trades: Dict[str, Any] = {}
     if trades_path.exists():
         trades_data = load_json(trades_path)
         for pid, entry in trades_data.get("properties", {}).items():
             recent_trades[pid] = entry.get("trades", [])[-10:]
+            recent_sibling_trades[pid] = entry.get("sibling_trades", [])[-10:]
 
     payload = {
         "summary": summary,
         "recent_trades": recent_trades,
+        "recent_sibling_trades": recent_sibling_trades,
     }
     serialized = json.dumps(payload, ensure_ascii=False).replace("</script>", "<\\/script>")
     html = HTML_TEMPLATE.replace("__HOMERADAR_PAYLOAD__", serialized)
