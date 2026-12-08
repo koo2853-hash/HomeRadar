@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이너스 종목 점검 진척도 대시보드</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    button:hover {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .card-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+    }
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .text-danger { color: var(--danger); }
+    .text-success { color: var(--success); }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .filter-btn {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+    }
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Stock Cards Grid */
+    .stocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 480px) {
+      .stocks-grid { grid-template-columns: 1fr; }
+    }
+
+    .stock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+    .stock-card:hover {
+      border-color: #cbd5e1;
+    }
+    .stock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      transition: transform 0.2s ease, background 0.15s ease;
+    }
+    .stock-card.expanded .toggle-btn {
+      transform: rotate(180deg);
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .next-action-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .next-action-box.all-done {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+    }
+    .next-action-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .next-action-box.all-done .next-action-label {
+      color: var(--success);
+    }
+    .stock-details {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .stock-card.expanded .stock-details {
+      display: flex;
+    }
+    .stock-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stock-title h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-struct { background: var(--danger-bg); color: var(--danger); }
+    .badge-merger { background: var(--primary-light); color: var(--primary); }
+    .badge-turn { background: var(--warning-bg); color: var(--warning); }
+    .badge-vol { background: var(--purple-bg); color: var(--purple); }
+    .badge-ref { background: var(--success-bg); color: var(--success); }
+
+    .signal-group {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .signal-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      opacity: 0.45;
+    }
+    .signal-btn.active {
+      opacity: 1;
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      font-weight: 700;
+    }
+
+    /* Metrics row */
+    .metrics-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .metric-item label {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-bottom: 2px;
+    }
+    .metric-item .val {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .price-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Checkpoint / D-Day */
+    .checkpoint-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
+    }
+    .dday-tag {
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+    .dday-tag.urgent {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Checklist */
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .checklist label {
+      cursor: pointer;
+    }
+    .checklist li.done label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Action Rule */
+    .rule-textarea {
+      width: 100%;
+      min-height: 54px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      resize: vertical;
+    }
+    .rule-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* Bottom Zero-Base Panel */
+    .zerobase-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .zerobase-panel h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .zerobase-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .zerobase-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+    .zerobase-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>마이너스 종목 점검 진척도 대시보드</h1>
+        <p>평단가 집착을 줄이고 <strong>핵심 선행지표(KPI) · D-Day · If-Then 액션 룰</strong> 중심으로 관리합니다. (자동 저장됨)</p>
+      </div>
+      <div class="header-actions">
+        <button onclick="exportData()">데이터 백업 (JSON)</button>
+        <button onclick="document.getElementById('importFile').click()">불러오기</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+        <button onclick="resetData()">기본값 초기화</button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="card">
+        <div class="card-label">점검 대상 총 매입금액</div>
+        <div class="card-value" id="totalBuy">-</div>
+        <div class="card-sub">주요 8개 종목 기준</div>
+      </div>
+      <div class="card">
+        <div class="card-label">현재 추정 평가금액</div>
+        <div class="card-value" id="totalEval">-</div>
+        <div class="card-sub" id="totalPnl">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">전체 점검 진척도</div>
+        <div class="card-value" id="progressText">0%</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">신호등 현황</div>
+        <div class="card-value" id="signalSummary" style="font-size:1.15rem; margin-top:10px;">-</div>
+        <div class="card-sub">🟢 유지 / 🟡 관찰 / 🔴 전제 훼손</div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체 보기</button>
+      <button class="filter-btn" data-filter="struct" onclick="setFilter('struct')">🔴 구조적 훼손·이벤트</button>
+      <button class="filter-btn" data-filter="merger" onclick="setFilter('merger')">🔵 합병·교환 대기</button>
+      <button class="filter-btn" data-filter="turn" onclick="setFilter('turn')">🟡 업황·턴어라운드</button>
+      <button class="filter-btn" data-filter="vol" onclick="setFilter('vol')">🟣 단기 변동성</button>
+      <button class="filter-btn" data-filter="ref" onclick="setFilter('ref')">🟢 참고(수익)</button>
+      <div style="margin-left:auto; display:flex; gap:6px;">
+        <button class="filter-btn" onclick="expandAll(true)">모두 펼치기</button>
+        <button class="filter-btn" onclick="expandAll(false)">모두 접기</button>
+      </div>
+    </div>
+
+    <!-- Stocks Grid -->
+    <section class="stocks-grid" id="stocksGrid"></section>
+
+    <!-- Zero-Base Self Check -->
+    <section class="zerobase-panel">
+      <h3>보유 지속 여부를 결정하기 전 스스로에게 묻는 3가지 질문 (Zero-Base)</h3>
+      <div class="zerobase-list">
+        <div class="zerobase-item">
+          <strong>Q1. 매몰비용 배제</strong>
+          평단가를 모른다고 치고, 오늘 이 종목을 처음 산다면 현재 평가금액만큼 같은 돈을 넣겠는가?
+        </div>
+        <div class="zerobase-item">
+          <strong>Q2. 기회비용과 현실성</strong>
+          평단가로 돌아오는 데 필요한 상승률을 근거 있는 시나리오로 설명할 수 있고, 그 기간 동안 돈이 묶여도 괜찮은가?
+        </div>
+        <div class="zerobase-item">
+          <strong>Q3. 추가 하락 한도</strong>
+          이 종목이 여기서 더 떨어졌을 때 감당할 수 있는 최대 손실은 얼마이고, 현재 평가 비중이 그 한도 안에 있는가?
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      * 본 대시보드는 투자 판단 보조용 점검 도구이며 특정 종목의 매수·매도를 권유하지 않습니다. 모든 수정 사항은 현재 브라우저에 저장됩니다.
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'homeradar_loss_stock_dashboard_v1';
+
+    const DEFAULT_DATA = [
+      {
+        id: 'hanul',
+        name: '한울앤제주',
+        bucket: 'struct',
+        bucketLabel: '구조적 훼손·이벤트',
+        buyTotal: 17590850,
+        qty: 445,
+        currentPrice: 925,
+        signal: 'red',
+        checkpointTitle: '주식병합(5:1) 및 14회 CB 전환 물량 확인',
+        checkpointDate: '2026-12-31',
+        checklist: [
+          { text: '증권사 앱에서 액면분할 반영 후 실제 보유수량 확인 (445주 vs 2,225주)', done: false },
+          { text: 'DART에서 5대1 주식병합 일정 및 거래정지 기간 확인', done: false },
+          { text: '14회 CB(전환가 928원, 1,077만주) 전환 청구 및 상장 시점 체크', done: false }
+        ],
+        actionRule: '예시) 보유수량 및 병합 일정 확인 후, CB 오버행 해소 여부와 본업 현금흐름 개선 신호가 없으면 비중 정리 검토'
+      },
+      {
+        id: 'willbes',
+        name: '윌비스',
+        bucket: 'struct',
+        bucketLabel: '구조적 훼손·이벤트',
+        buyTotal: 4995600,
+        qty: 276,
+        currentPrice: 2620,
+        signal: 'red',
+        checkpointTitle: '회생계획안 제출 (주주 지분 처리 확인)',
+        checkpointDate: '2027-02-05',
+        checklist: [
+          { text: '채권 조사 종료(12/4) 이후 법원 공고 및 M&A 인수자 윤곽 확인', done: false },
+          { text: '2027-02-05 회생계획안 내 기존 주주 감자/소각 비율 확인', done: false },
+          { text: '개선기간 종료일(2027-04-14) 전 상장유지 심사 결과 체크', done: false }
+        ],
+        actionRule: '현재 거래정지 상태(개선기간 중). 회생계획안의 주주 지분 처리 방식 공시 전까지 대기'
+      },
+      {
+        id: 'asiana',
+        name: '아시아나항공',
+        bucket: 'merger',
+        bucketLabel: '합병·교환 대기',
+        buyTotal: 12854500,
+        qty: 739,
+        currentPrice: 8270,
+        signal: 'yellow',
+        checkpointTitle: '거래정지 시작 (12/14) → 대한항공 신주 상장 (1/4)',
+        checkpointDate: '2026-12-14',
+        checklist: [
+          { text: '12/14 거래정지 전 계좌 보유 상태 확인', done: false },
+          { text: '1/4 대한항공 신주 입고 수량(약 202주) 및 단수주 현금 입금 확인', done: false },
+          { text: '합병 후 대한항공 실적(환율 민감도·부채 흡수) 모니터링', done: false }
+        ],
+        actionRule: '예시) 대한항공 신주 상장 후 항공 업황 및 환율 추이를 보고 보유/비중 조절 결정'
+      },
+      {
+        id: 'lghnh',
+        name: 'LG생활건강',
+        bucket: 'turn',
+        bucketLabel: '업황·턴어라운드',
+        buyTotal: 8760000,
+        qty: 6,
+        currentPrice: 231000,
+        signal: 'yellow',
+        checkpointTitle: '4분기 실적 발표 (뷰티 부문 흑자 전환 여부)',
+        checkpointDate: '2027-01-30',
+        checklist: [
+          { text: '4분기 실적에서 뷰티 부문 영업이익 흑자 전환 여부 확인', done: false },
+          { text: '중국 온라인 사업 재편 완료 및 북미/일본 매출 성장률 체크', done: false },
+          { text: '증권가 목표주가(26~32만원) 상향 전환 여부 확인', done: false }
+        ],
+        actionRule: '예시) 4분기에도 뷰티 부문 적자가 지속되고 중국 외 지역 성장이 둔화되면 턴어라운드 전제 재검토'
+      },
+      {
+        id: 'netmarble',
+        name: '넷마블',
+        bucket: 'turn',
+        bucketLabel: '업황·턴어라운드',
+        buyTotal: 3530000,
+        qty: 21,
+        currentPrice: 35500,
+        signal: 'yellow',
+        checkpointTitle: '2027년 1분기 신작 3종 출시 및 초기 성과',
+        checkpointDate: '2027-03-31',
+        checklist: [
+          { text: '이연된 신작 3종 출시 일정 지연 여부 확인', done: false },
+          { text: '신작 출시 후 양대 마켓 매출 순위 및 초기 트래픽 체크', done: false },
+          { text: '영업이익률 반등 및 비용 통제 지속 여부 확인', done: false }
+        ],
+        actionRule: '예시) 1분기 신작 3종의 초기 흥행이 기대치에 못 미칠 경우 보유 논리 재점검'
+      },
+      {
+        id: 'lottechem',
+        name: '롯데케미칼',
+        bucket: 'turn',
+        bucketLabel: '업황·턴어라운드',
+        buyTotal: 1950000,
+        qty: 5,
+        currentPrice: 65500,
+        signal: 'red',
+        checkpointTitle: '4분기 실적 적자 폭 및 여수 사업장 재편',
+        checkpointDate: '2027-02-10',
+        checklist: [
+          { text: '4분기 영업손실 축소 여부 및 연말 손상차손 규모 확인', done: false },
+          { text: '여수 사업장 재편(2027 상반기 목표) 진행 공시 체크', done: false },
+          { text: '에틸렌 스프레드 등 석유화학 업황 반등 신호 확인', done: false }
+        ],
+        actionRule: '예시) 연말 손상차손으로 자본 훼손이 커지거나 재편이 지연되면 기회비용 관점에서 재검토'
+      },
+      {
+        id: 'nvidia',
+        name: '엔비디아',
+        bucket: 'vol',
+        bucketLabel: '단기 변동성',
+        buyTotal: 15767735,
+        qty: 67.13541,
+        currentPrice: 207760,
+        signal: 'green',
+        checkpointTitle: '거시 이벤트(청문회·정부 지분 보도) 및 분기 실적',
+        checkpointDate: '2026-12-20',
+        checklist: [
+          { text: '12/3 상원 청문회 이후 규제/정책 리스크 정리 여부 확인', done: false },
+          { text: '경영진 거버넌스 안정화 및 차세대 칩 수요 가이던스 체크', done: false },
+          { text: '포트폴리오 내 현재 평가 비중 과도 여부 점검', done: false }
+        ],
+        actionRule: '예시) 단기 노이즈와 실적 훼손을 구분하여 대응. AI 데이터센터 수요 둔화 시그널 발생 시에만 비중 축소 검토'
+      },
+      {
+        id: 'shell',
+        name: '한국쉘석유 (참고)',
+        bucket: 'ref',
+        bucketLabel: '참고(수익)',
+        buyTotal: 8620500,
+        qty: 27,
+        currentPrice: 434000,
+        signal: 'green',
+        checkpointTitle: 'KOSPI200 편입 (12/11) 및 연말 배당 기준일',
+        checkpointDate: '2026-12-11',
+        checklist: [
+          { text: '12/11 KOSPI200 편입 이후 수급 변화 확인', done: false },
+          { text: '연말 배당금 공시 및 배당수익률 체크', done: false }
+        ],
+        actionRule: '수익 중인 배당주. 포트폴리오 안정판 역할 유지'
+      }
+    ];
+
+    let state = loadState();
+    let currentFilter = 'all';
+    let expandedIds = new Set();
+
+    function toggleExpand(id) {
+      if (expandedIds.has(id)) expandedIds.delete(id);
+      else expandedIds.add(id);
+      renderStocks();
+    }
+
+    function expandAll(open) {
+      if (open) {
+        state.forEach(s => expandedIds.add(s.id));
+      } else {
+        expandedIds.clear();
+      }
+      renderStocks();
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.error('Failed to load state', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderSummary();
+    }
+
+    function formatKRW(num) {
+      const sign = num < 0 ? '-' : '';
+      return sign + Math.round(Math.abs(num)).toLocaleString('ko-KR') + '원';
+    }
+
+    function calcDday(dateStr) {
+      if (!dateStr) return { text: '-', urgent: false };
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      if (diff === 0) return { text: 'D-Day', urgent: true };
+      if (diff > 0) return { text: `D-${diff}`, urgent: diff <= 14 };
+      return { text: `D+${Math.abs(diff)}`, urgent: false };
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderStocks();
+    }
+
+    function setSignal(id, signal) {
+      const item = state.find(s => s.id === id);
+      if (!item) return;
+      item.signal = signal;
+      saveState();
+      renderStocks();
+    }
+
+    function updatePrice(id, val) {
+      const item = state.find(s => s.id === id);
+      if (!item) return;
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 0) {
+        item.currentPrice = num;
+        saveState();
+        renderStocks();
+      }
+    }
+
+    function toggleCheck(id, idx) {
+      const item = state.find(s => s.id === id);
+      if (!item) return;
+      item.checklist[idx].done = !item.checklist[idx].done;
+      saveState();
+      renderStocks();
+    }
+
+    function updateRule(id, val) {
+      const item = state.find(s => s.id === id);
+      if (!item) return;
+      item.actionRule = val;
+      saveState();
+    }
+
+    function renderSummary() {
+      const totalBuy = state.reduce((acc, s) => acc + s.buyTotal, 0);
+      const totalEval = state.reduce((acc, s) => acc + (s.qty * s.currentPrice), 0);
+      const totalPnl = totalEval - totalBuy;
+      const totalRate = totalBuy > 0 ? (totalPnl / totalBuy) * 100 : 0;
+
+      document.getElementById('totalBuy').textContent = formatKRW(totalBuy);
+      document.getElementById('totalEval').textContent = formatKRW(totalEval);
+
+      const pnlEl = document.getElementById('totalPnl');
+      pnlEl.textContent = `${totalPnl >= 0 ? '+' : ''}${formatKRW(totalPnl)} (${totalRate >= 0 ? '+' : ''}${totalRate.toFixed(1)}%)`;
+      pnlEl.className = 'card-sub ' + (totalPnl >= 0 ? 'text-success' : 'text-danger');
+
+      let totalChecks = 0;
+      let doneChecks = 0;
+      let green = 0, yellow = 0, red = 0;
+
+      state.forEach(s => {
+        s.checklist.forEach(c => {
+          totalChecks++;
+          if (c.done) doneChecks++;
+        });
+        if (s.signal === 'green') green++;
+        else if (s.signal === 'yellow') yellow++;
+        else if (s.signal === 'red') red++;
+      });
+
+      const pct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
+      document.getElementById('progressText').textContent = `${pct}% (${doneChecks}/${totalChecks})`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('signalSummary').textContent = `🟢 ${green}  ·  🟡 ${yellow}  ·  🔴 ${red}`;
+    }
+
+    function renderStocks() {
+      const grid = document.getElementById('stocksGrid');
+      const totalEvalAll = state.reduce((acc, s) => acc + (s.qty * s.currentPrice), 0);
+
+      const filtered = currentFilter === 'all'
+        ? state
+        : state.filter(s => s.bucket === currentFilter);
+
+      grid.innerHTML = filtered.map(s => {
+        const evalAmt = s.qty * s.currentPrice;
+        const pnl = evalAmt - s.buyTotal;
+        const rate = s.buyTotal > 0 ? (pnl / s.buyTotal) * 100 : 0;
+        const evalWeight = totalEvalAll > 0 ? (evalAmt / totalEvalAll) * 100 : 0;
+        const dday = calcDday(s.checkpointDate);
+        const doneCount = s.checklist.filter(c => c.done).length;
+        const isExpanded = expandedIds.has(s.id);
+        const nextTodo = s.checklist.find(c => !c.done);
+        const nextActionText = nextTodo ? nextTodo.text : '모든 점검 항목 완료 — 액션 룰 검토';
+
+        return `
+          <article class="stock-card ${isExpanded ? 'expanded' : ''}">
+            <div class="stock-header" onclick="toggleExpand('${s.id}')">
+              <div class="stock-title">
+                <h2>${s.name}</h2>
+                <span class="badge badge-${s.bucket}">${s.bucketLabel}</span>
+              </div>
+              <div class="header-right">
+                <div class="signal-group" title="투자 전제 상태" onclick="event.stopPropagation()">
+                  <button class="signal-btn ${s.signal === 'green' ? 'active' : ''}" onclick="setSignal('${s.id}', 'green')">🟢</button>
+                  <button class="signal-btn ${s.signal === 'yellow' ? 'active' : ''}" onclick="setSignal('${s.id}', 'yellow')">🟡</button>
+                  <button class="signal-btn ${s.signal === 'red' ? 'active' : ''}" onclick="setSignal('${s.id}', 'red')">🔴</button>
+                </div>
+                <button class="toggle-btn" title="${isExpanded ? '접기' : '펼치기'}">▼</button>
+              </div>
+            </div>
+
+            <div class="metrics-box">
+              <div class="metric-item">
+                <label>현재가 (수정 가능)</label>
+                <input class="price-input" type="number" value="${s.currentPrice}" onclick="event.stopPropagation()" onchange="updatePrice('${s.id}', this.value)" />
+              </div>
+              <div class="metric-item">
+                <label>추정 평가손익</label>
+                <div class="val ${pnl >= 0 ? 'text-success' : 'text-danger'}">
+                  ${rate >= 0 ? '+' : ''}${rate.toFixed(1)}%
+                </div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">${formatKRW(pnl)}</div>
+              </div>
+              <div class="metric-item">
+                <label>현재 평가 비중</label>
+                <div class="val">${evalWeight.toFixed(1)}%</div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">${formatKRW(evalAmt)}</div>
+              </div>
+            </div>
+
+            <div class="next-action-box ${!nextTodo ? 'all-done' : ''}" onclick="toggleExpand('${s.id}')">
+              <div>
+                <div class="next-action-label">해야할 액션 (${doneCount}/${s.checklist.length})</div>
+                <div style="font-weight:600;">${nextActionText}</div>
+              </div>
+              <span class="dday-tag ${dday.urgent ? 'urgent' : ''}">${dday.text}</span>
+            </div>
+
+            <div class="stock-details">
+              <div class="checkpoint-box">
+                <div>
+                  <div style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">다음 체크포인트 (${s.checkpointDate})</div>
+                  <div style="font-weight:600;">${s.checkpointTitle}</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="section-title">
+                  <span>핵심 점검 체크리스트</span>
+                  <span>${doneCount}/${s.checklist.length} 완료</span>
+                </div>
+                <ul class="checklist">
+                  ${s.checklist.map((c, idx) => `
+                    <li class="${c.done ? 'done' : ''}">
+                      <input type="checkbox" id="${s.id}_chk_${idx}" ${c.done ? 'checked' : ''} onchange="toggleCheck('${s.id}', ${idx})" />
+                      <label for="${s.id}_chk_${idx}">${c.text}</label>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div>
+                <div class="section-title"><span>사전 액션 룰 (If-Then 메모)</span></div>
+                <textarea class="rule-textarea" oninput="updateRule('${s.id}', this.value)">${s.actionRule}</textarea>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `stock_dashboard_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            state = parsed;
+            saveState();
+            renderStocks();
+            alert('데이터를 불러왔습니다.');
+          }
+        } catch (err) {
+          alert('올바른 JSON 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetData() {
+      if (confirm('모든 체크리스트와 수정 내역을 초기값으로 되돌릴까요?')) {
+        state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveState();
+        renderStocks();
+      }
+    }
+
+    // Init
+    renderSummary();
+    renderStocks();
+  </script>
+</body>
+</html>

@@ -454,6 +454,35 @@
       opacity: 0; transition: all 0.2s; pointer-events: none; z-index: 60; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* One-line Conclusion Hero Card */
+    .summary-hero {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .summary-hero-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .summary-hero-tag {
+      font-size: 11px; font-weight: 800; color: var(--primary);
+      background: var(--primary-soft); padding: 3px 8px; border-radius: 999px;
+    }
+    .summary-hero-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .summary-hero-main {
+      font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--text);
+    }
+    .summary-hero-main strong { color: var(--primary); }
+    .summary-hero-sub {
+      font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.45;
+    }
   </style>
 </head>
 <body>
@@ -477,6 +506,7 @@
 
     <main>
       <div id="warnStrip" class="warn-strip" style="display:none;"></div>
+      <section class="summary-hero" id="summaryHero"></section>
       <section class="kpi-grid" id="kpiGrid"></section>
 
       <div class="wide-two-col">
@@ -977,6 +1007,8 @@
 
       let feasibleCnt = 0;
       let minGapProp = null;
+      const feasibleList = [];
+      const unreachableList = [];
 
       document.getElementById("ladderList").innerHTML = watchProps.map(p => {
         const realMed = p.median_3m_price_10k || 0;
@@ -1001,9 +1033,13 @@
           feasibleCnt++;
           bCls = "ok";
           bTxt = `진입 가능`;
-        } else if (surplus >= -5000) {
-          bCls = "close";
-          bTxt = `소폭 부족`;
+          feasibleList.push({ p, med, rawGap, totalGap, pmt, surplus });
+        } else {
+          unreachableList.push({ p, med, rawGap, totalGap, pmt, deficit: Math.abs(surplus) });
+          if (surplus >= -5000) {
+            bCls = "close";
+            bTxt = `소폭 부족`;
+          }
         }
 
         const basePct = (s.baseMedian / maxScale) * 100;
@@ -1071,6 +1107,45 @@
           }
         });
       });
+
+      // Render One-line Conclusion Hero Card
+      const heroEl = document.getElementById("summaryHero");
+      if (feasibleList.length > 0) {
+        const best = feasibleList[feasibleList.length - 1];
+        const nextUp = unreachableList.sort((a, b) => a.deficit - b.deficit)[0];
+        const nextLine = nextUp
+          ? `다음 단계 <strong>${nextUp.p.name}</strong>까지는 시드 <strong>${fmtEokDec(nextUp.deficit)}</strong>이 더 필요합니다.`
+          : `관심 사다리 5곳 모두 현재 예산 사정권 안에 있습니다.`;
+        heroEl.innerHTML = `
+          <div class="summary-hero-top">
+            <span class="summary-hero-tag">💡 오늘의 한 줄 결론</span>
+            <button type="button" class="summary-hero-btn" id="heroBudgetBtn">💰 내 예산 맞추기</button>
+          </div>
+          <div class="summary-hero-main">
+            현재 예산(최대 ${fmtEokDec(s.maxPrice)})으로 <strong>${best.p.name} (${best.p.target_area_sqm}㎡)</strong>까지 진입 가능합니다.
+          </div>
+          <div class="summary-hero-sub">
+            내 집 대비 단순 갭 <strong>${fmtEokDec(best.rawGap, true)}</strong> (부대비 포함 ${fmtEokDec(best.totalGap, true)}) · 예상 월 원리금 <strong>약 ${Math.round(best.pmt).toLocaleString()}만 원</strong><br/>
+            ${nextLine}
+          </div>
+        `;
+      } else {
+        const closest = unreachableList.sort((a, b) => a.deficit - b.deficit)[0];
+        heroEl.innerHTML = `
+          <div class="summary-hero-top">
+            <span class="summary-hero-tag">💡 오늘의 한 줄 결론</span>
+            <button type="button" class="summary-hero-btn" id="heroBudgetBtn">💰 내 예산 맞추기</button>
+          </div>
+          <div class="summary-hero-main">
+            현재 예산(최대 ${fmtEokDec(s.maxPrice)}) 기준 아직 진입 가능한 단지가 없습니다.
+          </div>
+          <div class="summary-hero-sub">
+            ${closest ? `가장 가까운 <strong>${closest.p.name}</strong>(단순 갭 ${fmtEokDec(closest.rawGap, true)})까지 시드 <strong>${fmtEokDec(closest.deficit)}</strong>이 더 필요하거나, 갭 축소를 기다려보세요.` : "자금 시뮬 탭에서 내 예산 조건을 먼저 맞춰보세요."}
+          </div>
+        `;
+      }
+      const heroBtn = document.getElementById("heroBudgetBtn");
+      if (heroBtn) heroBtn.addEventListener("click", () => switchTab("budget"));
 
       const notables = SUMMARY.notable_trades || [];
       const bargainCnt = notables.filter(n => n.tags.includes("급매")).length;
